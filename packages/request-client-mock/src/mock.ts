@@ -1,6 +1,6 @@
 // put this at the top to prevent any hoisting issues with TS and jest
 jest.mock("axios");
-jest.genMockFromModule("eventsource");
+jest.createMockFromModule("eventsource");
 jest.mock("eventsource");
 
 import axios, { AxiosError, AxiosHeaders, AxiosPromise, AxiosRequestConfig, AxiosResponse } from "axios";
