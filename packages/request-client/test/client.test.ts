@@ -6,7 +6,7 @@ import { basicAuthentication, RequestErrorCode, RequestError } from "../src";
 import client from "../src/polyfill";
 
 jest.mock("axios");
-jest.genMockFromModule("eventsource");
+jest.createMockFromModule("eventsource");
 jest.mock("eventsource");
 
 interface IMockAxiosResponse {
