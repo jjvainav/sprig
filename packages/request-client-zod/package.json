@@ -33,7 +33,7 @@
     },
     "dependencies": {
         "@sprig/request-client": "0.2.23",
-        "zod": "3.21.4"
+        "zod": "4.6.6"
     },
     "devDependencies": {
         "@sprig/request-client-mock": "0.2.23"

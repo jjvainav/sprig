@@ -29,6 +29,6 @@
     },
     "dependencies": {
         "@sprig/model": "0.2.23",
-        "zod": "3.21.4"
+        "zod": "4.6.6"
     }
 }
