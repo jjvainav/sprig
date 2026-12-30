@@ -10,7 +10,7 @@
     "main": "dist/index.js",
     "typings": "dist/index.d.ts",
     "engines": {
-        "node": ">=10.18.0"
+        "node": ">=14.10.0"
     },
     "files": [
         "dist"
@@ -21,9 +21,6 @@
     "scripts": {
         "build": "tsc -b .",
         "clean": "rimraf ./dist && rimraf tsconfig.tsbuildinfo"
-    },
-    "dependencies": {
-        "base62": "2.0.1"
     },
     "gitHead": "2c2c7e8d2881f9412daeecb9ee8afaadf722eef2"
 }
