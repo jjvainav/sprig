@@ -7,7 +7,6 @@ import axios, { AxiosError, AxiosHeaders, AxiosPromise, AxiosRequestConfig, Axio
 import EventSource, { EventSourceInitDict } from "eventsource";
 import * as HttpStatus from "http-status-codes";
 import { fn, mocked, MockedFunction } from "jest-mock";
-import * as url from "url";
 import client, { IEventStreamOptions, IRequestClient, IRequestOptions } from "@sprig/request-client/dist/polyfill";
 
 type Mutable<T> = { -readonly[P in keyof T]: T[P] };
@@ -239,7 +238,7 @@ export function mockClear(): void {
 export function mockResponse(...options: IMockResponseOptions[]): IMockRequestContext {
     for (const response of options) {
         const path = response.path
-            ? url.parse(response.path).pathname || "/"
+            ? getPath(response.path)
             : "";
 
         saveResponse(path, {
@@ -254,7 +253,7 @@ export function mockResponse(...options: IMockResponseOptions[]): IMockRequestCo
 
 function getResponse(request: IRequestOptions): IMockResponse {
     const path = normalizePath(request.url 
-        ? url.parse(request.url).pathname || "/"
+        ? getPath(request.url)
         : "/");
 
     let response = responses.get(path);
@@ -268,6 +267,12 @@ function getResponse(request: IRequestOptions): IMockResponse {
     }
 
     return response;
+}
+
+function getPath(address: string): string {
+    const origin = "http://localhost";
+    // a path can start with two slashes, but on its own URL would read what follows them as a host
+    return new URL(address[0] === "/" ? origin + address : address, origin).pathname;
 }
 
 function saveResponse(path: string, response: IMockResponse): void {
