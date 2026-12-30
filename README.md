@@ -59,7 +59,7 @@ npm install @sprig/request-client
 
 ## Development
 
-You need Node.js and [Yarn 1](https://classic.yarnpkg.com). Build before you test, because the packages load each other's build output.
+You need Node.js 22.22.2, 24.15.0 or 26.0.0, or later in the same major version, and [Yarn 1](https://classic.yarnpkg.com). Build before you test, because the packages load each other's build output.
 
 ```sh
 yarn install
