@@ -21,7 +21,7 @@
     "main": "dist/index.js",
     "typings": "dist/index.d.ts",
     "engines": {
-        "node": ">=10.18.0"
+        "node": ">=16"
     },
     "files": [
         "dist"
