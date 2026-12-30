@@ -1,4 +1,4 @@
-import axios, { AxiosError, AxiosHeaders, AxiosResponse } from "axios";
+import axios, { AxiosError, AxiosHeaders, AxiosPromise, AxiosRequestConfig, AxiosResponse } from "axios";
 import EventSource from "eventsource";
 import * as HttpStatus from "http-status-codes";
 import { fn, mocked, MockedFunction } from "jest-mock";
@@ -37,7 +37,7 @@ function mockAxiosisError() {
 
 function mockAxiosResponse(response: IMockAxiosResponse) {
     mockAxiosisError();
-    const axiosResponseMock = mocked(axios.request).mockImplementation(<T = unknown, R = AxiosResponse<T, any>>() => {
+    const axiosResponseMock = mocked<(config: AxiosRequestConfig) => AxiosPromise>(axios.request).mockImplementation(() => {
         if (response.axiosErrorCode) {
             const error = new Error("error") as AxiosError;
             (<any>error).isAxiosError = true;
@@ -51,7 +51,7 @@ function mockAxiosResponse(response: IMockAxiosResponse) {
         const axiosResponse = toAxiosResponse(response);
 
         if (axiosResponse.status >= 200 && axiosResponse.status < 300) {
-            return Promise.resolve(<R>axiosResponse);
+            return Promise.resolve(axiosResponse);
         }
 
         const error = new Error("error") as AxiosError;

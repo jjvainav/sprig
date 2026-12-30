@@ -41,7 +41,7 @@ const networkErrorCodes = [
     "ENOTFOUND",
     "EPIPE",
     "ETIMEDOUT",
-    // axios gives this code without a response when the connection drops partway through one
+    // axios gives this code when the connection drops partway through a response
     "ERR_BAD_RESPONSE",
     // the only code axios gives in a browser, which doesn't say why a connection failed
     "ERR_NETWORK"
@@ -374,7 +374,8 @@ const axiosInvoker: IRequestInvoker = request => new Promise((resolve, reject) =
     .catch(error => {
         // note: the axios error will get thrown for responses that fail validateStatus (i.e. status codes not specified as an expected status)
         if (axios.isAxiosError(error)) {
-            if (error.response) {
+            // axios also includes a response with an expected status when it could not be read in full
+            if (error.response && !isExpectedStatus(request, error.response.status)) {
                 reject(createErrorForResponse(
                     request, 
                     {
