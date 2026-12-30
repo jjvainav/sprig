@@ -20,6 +20,8 @@ interface IMockAxiosResponse {
 interface IMockEventSourceResponse {
     /** The state of a connection that fails without a status, the way the browser's native EventSource fails. */
     failedReadyState?: number;
+    /** The reason the EventSource polyfill gives for a connection that fails. */
+    failedMessage?: string;
     status?: number;
 }
 
@@ -139,6 +141,7 @@ function mockEventSourceResponse(response?: IMockEventSourceResponse) {
             else {
                 const event = new MessageEvent("error");
                 (<any>event).status = response!.status;
+                (<any>event).message = response!.failedMessage;
 
                 this.dispatchEvent(event);
                 if (this.onerror !== null) {
@@ -902,6 +905,22 @@ describe("stream", () => {
         await expect(promise).rejects.toBeInstanceOf(RequestError);
         await expect(promise).rejects.toMatchObject({ code });
         expect(errors).toHaveLength(1);
+    });
+
+    test.each([
+        ["self-signed certificate", RequestErrorCode.clientError],
+        ["unable to verify the first certificate", RequestErrorCode.clientError],
+        ["certificate has expired", RequestErrorCode.clientError],
+        ["Hostname/IP does not match certificate's altnames: Host: localhost. is not in the cert's altnames: DNS:example.com", RequestErrorCode.clientError],
+        ["connect ECONNREFUSED 127.0.0.1:80", RequestErrorCode.networkUnavailable],
+        ["getaddrinfo ENOTFOUND certificate.example.com", RequestErrorCode.networkUnavailable],
+        ["socket hang up", RequestErrorCode.networkUnavailable]
+    ])("with a connection that fails with %s", async (failedMessage, code) => {
+        mockEventSourceResponse({ failedReadyState: 0, failedMessage });
+
+        const promise = client.stream({ url: "http://localhost" }).invoke();
+
+        await expect(promise).rejects.toMatchObject({ code, message: failedMessage });
     });
 
     test("with an offline browser that closes the event source", async () => {

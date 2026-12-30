@@ -254,6 +254,14 @@ function createErrorForResponse(request: IRequest, response: IResponseContent, m
     });     
 }
 
+/** 
+ * Determines if a message from the EventSource polyfill is for a certificate that failed its checks; the polyfill does not provide the error's code. 
+ * System errors start with the call and code (e.g. getaddrinfo ENOTFOUND) and are skipped because they may contain the name of a host.
+ */
+function isCertificateError(message?: string): boolean {
+    return message !== undefined && !/^\w+ E[A-Z_]+\b/.test(message) && /certificate/i.test(message);
+}
+
 function createEventSourceInvoker(createEventSource: (options: IRequestOptions) => EventSource): IRequestInvoker {
     return request => new Promise((resolve, reject) => {
         let source: EventSource;
@@ -285,7 +293,9 @@ function createEventSourceInvoker(createEventSource: (options: IRequestOptions) 
             // an EventSource closes itself when the server gave a response it can't use and otherwise keeps trying to connect,
             // but some browsers (e.g. Firefox) also close it for some network failures, such as being offline
             const isOffline = typeof window !== "undefined" && !window.navigator.onLine;
-            const isNetworkFailure = isOffline || source.readyState !== source.CLOSED;
+            const message: string | undefined = (<any>event).message;
+            // the server was reached when its certificate failed the checks
+            const isNetworkFailure = isOffline || (source.readyState !== source.CLOSED && !isCertificateError(message));
             source.close();
     
             // the EventSource polyfill will include the HTTP status if the request returned a non-200 status code and 
@@ -293,19 +303,19 @@ function createEventSourceInvoker(createEventSource: (options: IRequestOptions) 
             // the native EventSource does not provide a status code or any other useful info for a failed connection
             const status: number = (<any>event).status;
             if (status) {
-                reject(createErrorForResponse(request, { headers: {}, status, data: {} }, (<any>event).message));
+                reject(createErrorForResponse(request, { headers: {}, status, data: {} }, message));
             }
             else if (isNetworkFailure) {
                 reject(new RequestError({
                     code: RequestErrorCode.networkUnavailable,
-                    message: (<any>event).message || "Network unavailable.",
+                    message: message || "Network unavailable.",
                     request: request
                 }));
             }
             else {
                 reject(new RequestError({
                     code: RequestErrorCode.clientError,
-                    message: "Failed to connect to server.",
+                    message: message || "Failed to connect to server.",
                     request: request
                 }));
             }

@@ -12,7 +12,11 @@ const client = createClient(options => {
     // 2) the EventSource polyfill includes http status codes when failing to connected -- useful when determining the reason for a failure
     // 3) has dependencies on node core modules so node js polyfills are required when using on the browser
     // 4) the polyfill will not show events in the browser networking panel: https://github.com/EventSource/eventsource/issues/94
-    return <EventSource>(new EventSourcePolyfill(options.url, { headers: options.headers }));
+    return <EventSource>(new EventSourcePolyfill(options.url, {
+        headers: options.headers,
+        // the polyfill needs this to check certificates once it is given any other option
+        rejectUnauthorized: true
+    }));
 });
 
 export default client;
