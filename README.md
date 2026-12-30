@@ -65,6 +65,7 @@ You need Node.js and [Yarn 1](https://classic.yarnpkg.com). Build before you tes
 yarn install
 yarn build
 yarn test
+yarn test:imports
 ```
 
 ## License

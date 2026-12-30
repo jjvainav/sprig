@@ -13,7 +13,7 @@ npm install @sprig/request-client @sprig/request-client-retry
 By default, a request is retried up to 3 times when it times out.
 
 ```ts
-import client from "@sprig/request-client";
+import { client } from "@sprig/request-client";
 import { retry } from "@sprig/request-client-retry";
 
 const response = await client.request({ url: "https://example.com/users" })

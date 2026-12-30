@@ -13,7 +13,7 @@ npm install @sprig/request-client @sprig/request-client-events
 The stream connects when the first `onMessage` listener is added, and closes when the last one is removed.
 
 ```ts
-import client from "@sprig/request-client";
+import { client } from "@sprig/request-client";
 import { RequestEventStream } from "@sprig/request-client-events";
 
 interface IChatMessage {
@@ -31,12 +31,12 @@ const listener = stream.onMessage(event => console.log(event.data.text));
 listener.remove();
 ```
 
-On Node.js, import the client from `@sprig/request-client/dist/polyfill`.
+On Node.js, import the client from `@sprig/request-client/dist/polyfill.js`.
 
 ## Connect and close manually
 
 ```ts
-import client from "@sprig/request-client";
+import { client } from "@sprig/request-client";
 import { RequestEventStream } from "@sprig/request-client-events";
 
 const stream = new RequestEventStream({
@@ -55,7 +55,7 @@ stream.close();
 
 ```ts
 import { bearerAuthentication } from "@sprig/request-client";
-import client from "@sprig/request-client/dist/polyfill";
+import { client } from "@sprig/request-client/dist/polyfill.js";
 import { RequestEventStream } from "@sprig/request-client-events";
 
 const stream = new RequestEventStream({
@@ -70,7 +70,7 @@ const stream = new RequestEventStream({
 Messages are parsed as JSON by default. Use `validate` to check them yourself, and `onInvalidData` to hear about the ones you reject:
 
 ```ts
-import client from "@sprig/request-client";
+import { client } from "@sprig/request-client";
 import { RequestEventStream } from "@sprig/request-client-events";
 
 const stream = new RequestEventStream<number>({

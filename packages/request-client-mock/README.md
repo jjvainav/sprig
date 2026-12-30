@@ -11,11 +11,11 @@ npm install --save-dev @sprig/request-client-mock
 
 ## Usage
 
-Import the mock first, and use the client from `@sprig/request-client/dist/polyfill`:
+Import the mock first, and use the client from `@sprig/request-client/dist/polyfill.js`:
 
 ```ts
 import { mockClear, mockResponse } from "@sprig/request-client-mock";
-import client from "@sprig/request-client/dist/polyfill";
+import { client } from "@sprig/request-client/dist/polyfill.js";
 
 beforeEach(mockClear);
 
@@ -34,7 +34,7 @@ A response without a `path` is used for every other request.
 
 ```ts
 import { mockClear, mockResponse } from "@sprig/request-client-mock";
-import client from "@sprig/request-client/dist/polyfill";
+import { client } from "@sprig/request-client/dist/polyfill.js";
 
 beforeEach(mockClear);
 
@@ -61,7 +61,7 @@ test("get a user that doesn't exist", async () => {
 
 ```ts
 import { mockClear, mockResponse } from "@sprig/request-client-mock";
-import client from "@sprig/request-client/dist/polyfill";
+import { client } from "@sprig/request-client/dist/polyfill.js";
 
 beforeEach(mockClear);
 

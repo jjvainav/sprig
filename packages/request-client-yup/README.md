@@ -11,7 +11,7 @@ npm install @sprig/request-client @sprig/request-client-yup
 ## Usage
 
 ```ts
-import client from "@sprig/request-client";
+import { client } from "@sprig/request-client";
 import { validate } from "@sprig/request-client-yup";
 import * as yup from "yup";
 

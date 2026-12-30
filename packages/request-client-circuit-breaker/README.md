@@ -13,7 +13,7 @@ npm install @sprig/request-client @sprig/request-client-circuit-breaker
 Share one circuit breaker between the requests to a service:
 
 ```ts
-import client from "@sprig/request-client";
+import { client } from "@sprig/request-client";
 import { createCircuitBreaker, useCircuitBreaker } from "@sprig/request-client-circuit-breaker";
 
 const breaker = createCircuitBreaker({
@@ -59,7 +59,7 @@ const breaker = createCircuitBreaker({
 ## Share a circuit breaker by name
 
 ```ts
-import client from "@sprig/request-client";
+import { client } from "@sprig/request-client";
 import { circuitBreaker, registerCircuitBreaker, useCircuitBreaker } from "@sprig/request-client-circuit-breaker";
 
 // once, when the app starts
