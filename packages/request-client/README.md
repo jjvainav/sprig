@@ -11,7 +11,7 @@ npm install @sprig/request-client
 ## Make a request
 
 ```ts
-import client from "@sprig/request-client";
+import { client } from "@sprig/request-client";
 
 async function run() {
     const response = await client.request({ url: "https://api.github.com/repos/jjvainav/sprig" }).invoke();
@@ -25,7 +25,7 @@ run();
 In a CommonJS script, load the client with `require`:
 
 ```js
-const { default: client } = require("@sprig/request-client");
+const { client } = require("@sprig/request-client");
 ```
 
 Send data and headers:
@@ -45,7 +45,7 @@ const response = await client.request({
 A request rejects with a `RequestError` when it fails or its status isn't 2xx.
 
 ```ts
-import client, { RequestError } from "@sprig/request-client";
+import { client, RequestError } from "@sprig/request-client";
 
 try {
     await client.request({ url: "https://example.com/users/1" }).invoke();
@@ -73,7 +73,7 @@ const user = response.status === 404 ? undefined : response.data;
 ## Authenticate
 
 ```ts
-import client, { basicAuthentication, bearerAuthentication } from "@sprig/request-client";
+import { basicAuthentication, bearerAuthentication, client } from "@sprig/request-client";
 
 await client.request({ url: "https://example.com/users" })
     .use(bearerAuthentication("token"))
@@ -89,7 +89,7 @@ await client.request({ url: "https://example.com/users" })
 Call `next` to continue. A request interceptor can change the request before it is sent:
 
 ```ts
-import client, { IRequestInterceptor } from "@sprig/request-client";
+import { client, type IRequestInterceptor } from "@sprig/request-client";
 
 const acceptLanguage = (language: string): IRequestInterceptor => context => context.next({
     ...context,
@@ -104,7 +104,7 @@ await client.request({ url: "https://example.com/users" })
 A response interceptor sees the response or the error:
 
 ```ts
-import client, { IResponseInterceptor } from "@sprig/request-client";
+import { client, type IResponseInterceptor } from "@sprig/request-client";
 
 const log: IResponseInterceptor = context => {
     console.log(context.request.options.url, context.response?.status ?? context.error?.code);
@@ -121,7 +121,7 @@ await client.request({ url: "https://example.com/users" })
 The response data is an [`EventSource`](https://developer.mozilla.org/en-US/docs/Web/API/EventSource).
 
 ```ts
-import client from "@sprig/request-client";
+import { client } from "@sprig/request-client";
 
 const response = await client.stream({ url: "https://example.com/events" }).invoke();
 const source: EventSource = response.data;
@@ -132,7 +132,7 @@ source.onmessage = event => console.log(event.data);
 On Node.js, import the client that includes an `EventSource` polyfill. It can also send headers with the stream. To bundle it for a browser, add polyfills for the Node.js modules it uses, such as `http`.
 
 ```ts
-import client from "@sprig/request-client/dist/polyfill";
+import { client } from "@sprig/request-client/dist/polyfill.js";
 
 const response = await client.stream({ url: "https://example.com/events" })
     .withHeader("Authorization", "Bearer token")

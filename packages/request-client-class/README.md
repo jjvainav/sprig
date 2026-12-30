@@ -11,7 +11,7 @@ npm install @sprig/request-client @sprig/request-client-class
 ## Usage
 
 ```ts
-import client from "@sprig/request-client";
+import { client } from "@sprig/request-client";
 import { RequestClient } from "@sprig/request-client-class";
 
 interface IUser {
