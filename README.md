@@ -55,7 +55,7 @@ npm install @sprig/request-client
 | [immutable-array](packages/immutable-array) | Inserts, replaces and removes array items without changing the array |
 | [immutable-collection](packages/immutable-collection) | Collections that are filtered and updated without changing the original |
 | [random-string](packages/random-string) | Cryptographically random strings, on Node.js |
-| [unique-id](packages/unique-id) | Short unique ids from base62 encoded UUIDs, on Node.js |
+| [unique-id](packages/unique-id) | Short unique ids from base62 encoded UUIDs |
 
 ## Development
 

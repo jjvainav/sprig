@@ -1,6 +1,6 @@
 {
     "name": "@sprig/unique-id",
-    "description": "Node.js package for generating base62 encoded uuids.",
+    "description": "Generates short unique ids from base62 encoded UUIDs.",
     "version": "0.2.22",
     "keywords": [
         "id",
@@ -19,6 +19,11 @@
     "engines": {
         "node": ">=10.18.0"
     },
+    "files": [
+        "cli.js",
+        "index.d.ts",
+        "index.js"
+    ],
     "publishConfig": {
         "access": "public"
     },
@@ -28,6 +33,9 @@
     "dependencies": {
         "base-x": "4.0.0",
         "uuid": "9.0.0"
+    },
+    "devDependencies": {
+        "jest-environment-jsdom": "29.5.0"
     },
     "gitHead": "2c2c7e8d2881f9412daeecb9ee8afaadf722eef2"
 }
