@@ -10,7 +10,9 @@ npm install @sprig/request-client @sprig/request-client-retry
 
 ## Usage
 
-By default, a request is retried up to 3 times when it times out.
+By default, a `GET`, `PUT` or `DELETE` is retried up to 3 times when the server can't be reached or the request times out. A `POST` or `PATCH` isn't, because the server may already have acted on it. To retry one, pass `retryError` or `retryResponse`, which decide for every method.
+
+A request that sends a Node.js stream is never retried, whatever the options, because a stream can only be read once.
 
 ```ts
 import client from "@sprig/request-client";

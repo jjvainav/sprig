@@ -7,7 +7,7 @@
         "declarationMap": false,
         "outDir": "dist",
         "strictPropertyInitialization": true,
-        "types": ["jest"],
+        "types": ["jest", "node"],
         "lib": ["DOM", "ESNext"]
     },
     "include": [".", "../src"]

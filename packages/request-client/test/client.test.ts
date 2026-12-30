@@ -18,6 +18,8 @@ interface IMockAxiosResponse {
 }
 
 interface IMockEventSourceResponse {
+    /** The state of a connection that fails without a status, the way the browser's native EventSource fails. */
+    failedReadyState?: number;
     status?: number;
 }
 
@@ -68,7 +70,7 @@ function mockEventSourceResponse(response?: IMockEventSourceResponse) {
     mockAxiosisError();
 
     response = response || {};
-    response = response.status ? response : { ...response, status: 200 };
+    response = response.status || response.failedReadyState !== undefined ? response : { ...response, status: 200 };
 
     const eventSourceMock = mocked(EventSource).mockImplementation((url, options) => new class implements EventSource {
         private readonly listeners = new Map<string, ((evt: MessageEvent) => void)[]>();
@@ -78,7 +80,7 @@ function mockEventSourceResponse(response?: IMockEventSourceResponse) {
         readonly OPEN = 1;
         readonly options = options;
         readonly url = url;
-        readonly readyState = 0;
+        readonly readyState = response!.failedReadyState || 0;
         readonly withCredentials = false;
 
         onopen = fn<(evt: MessageEvent) => any>();
@@ -338,6 +340,37 @@ describe("request", () => {
             expect(err.code).toBe(RequestErrorCode.clientError);
             expect(err.response).toBeUndefined();
         }
+    });
+
+    test.each([
+        ["a refused connection", "ECONNREFUSED"],
+        ["a host that can't be found", "ENOTFOUND"],
+        ["a dropped connection", "ECONNRESET"],
+        ["a connection dropped partway through the response", "ERR_BAD_RESPONSE"],
+        ["a network error in a browser", "ERR_NETWORK"]
+    ])("with %s", async (_, axiosErrorCode) => {
+        mockAxiosResponse({ axiosErrorCode });
+
+        const promise = client.request({ url: "http://localhost" }).invoke();
+
+        await expect(promise).rejects.toBeInstanceOf(RequestError);
+        await expect(promise).rejects.toMatchObject({ code: RequestErrorCode.networkUnavailable, response: undefined });
+    });
+
+    test("with an error that did not come from axios", async () => {
+        mockAxiosisError();
+        mocked(axios.request).mockImplementation(() => Promise.reject(new TypeError("Invalid URL")));
+
+        const errors: (RequestError | undefined)[] = [];
+        const promise = client.request({ url: "http://" })
+            .withResponseInterceptor(context => {
+                errors.push(context.error);
+                context.next();
+            })
+            .invoke();
+
+        await expect(promise).rejects.toMatchObject({ code: RequestErrorCode.clientError, message: "Invalid URL" });
+        expect(errors).toHaveLength(1);
     });
 
     test("with async request interceptor", async () => {
@@ -850,5 +883,57 @@ describe("stream", () => {
         expect(error!.code).toBe(RequestErrorCode.httpError);
         expect(error!.response).toBeDefined();
         expect(error!.response!.status).toBe(406);
+    });
+
+    test.each([
+        ["a server that can't be reached", 0, RequestErrorCode.networkUnavailable],
+        ["a response that is not an event stream", 2, RequestErrorCode.clientError]
+    ])("with %s", async (_, failedReadyState, code) => {
+        mockEventSourceResponse({ failedReadyState });
+
+        const errors: (RequestError | undefined)[] = [];
+        const promise = client.stream({ url: "http://localhost" })
+            .withResponseInterceptor(context => {
+                errors.push(context.error);
+                context.next();
+            })
+            .invoke();
+
+        await expect(promise).rejects.toBeInstanceOf(RequestError);
+        await expect(promise).rejects.toMatchObject({ code });
+        expect(errors).toHaveLength(1);
+    });
+
+    test("with an offline browser that closes the event source", async () => {
+        mockEventSourceResponse({ failedReadyState: 2 });
+        (<any>globalThis).window = { navigator: { onLine: false } };
+
+        try {
+            const promise = client.stream({ url: "http://localhost" }).invoke();
+            await expect(promise).rejects.toMatchObject({ code: RequestErrorCode.networkUnavailable });
+        }
+        finally {
+            delete (<any>globalThis).window;
+        }
+    });
+
+    test.each(["http://", "/events"])("with invalid url %s", async url => {
+        const mock = mockEventSourceResponse({ failedReadyState: 0 });
+
+        const promise = client.stream({ url }).invoke();
+
+        await expect(promise).rejects.toBeInstanceOf(RequestError);
+        await expect(promise).rejects.toMatchObject({ code: RequestErrorCode.clientError, message: "Invalid URL" });
+        expect(mock.calls).toHaveLength(0);
+    });
+
+    test("with an event source that can't be created", async () => {
+        const message = "Protocol \"foo:\" not supported.";
+        mocked(EventSource).mockImplementation(() => { throw new TypeError(message); });
+
+        const promise = client.stream({ url: "foo://localhost" }).invoke();
+
+        await expect(promise).rejects.toBeInstanceOf(RequestError);
+        await expect(promise).rejects.toMatchObject({ code: RequestErrorCode.clientError, message });
     });
 });
