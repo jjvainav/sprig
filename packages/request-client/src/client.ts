@@ -12,7 +12,7 @@ export enum RequestErrorCode {
     httpError = "http-error",
 	/** Indicates that a request failed due to an error in the request client. */
     clientError = "client-error",
-    /** Indicates that the request could not be made because the network is currently unavailable. */
+    /** Indicates that the server could not be reached or the connection dropped before the full response was received. */
     networkUnavailable = "network-unavailable",
     /** Indicates that the request could not be made because the target service is currently unavailable. */
 	serviceUnavailable = "service-unavailable",    
@@ -25,6 +25,27 @@ const enum Headers {
 }
 
 const defaultTimeout = 5000; // 5 seconds
+
+/** The codes Node.js and axios give an error when a server can't be reached or a connection drops. */
+const networkErrorCodes = [
+    "EADDRNOTAVAIL",
+    "EAFNOSUPPORT",
+    "EAI_AGAIN",
+    "EAI_FAIL",
+    "ECONNREFUSED",
+    "ECONNRESET",
+    "EHOSTDOWN",
+    "EHOSTUNREACH",
+    "ENETDOWN",
+    "ENETUNREACH",
+    "ENOTFOUND",
+    "EPIPE",
+    "ETIMEDOUT",
+    // axios gives this code without a response when the connection drops partway through one
+    "ERR_BAD_RESPONSE",
+    // the only code axios gives in a browser, which doesn't say why a connection failed
+    "ERR_NETWORK"
+];
 
 export type RequestInterceptorFunction = (context?: IRequestInterceptorContext) => void;
 export type ResponseInterceptorFunction = (context?: IResponseInterceptorContext) => void;
@@ -168,7 +189,6 @@ export function createClient(createEventSource: (options: IRequestOptions) => Ev
     return {
         /** Invokes an HTTP request. */
         request(options: IRequestOptions): IRequest {
-            // TODO: need to check if a network connection is available
             return injectRequestId(new RequestInstance(options, axiosInvoker));
         },
         /** 
@@ -190,6 +210,14 @@ export function isExpectedStatus(request: IRequest, status: number): boolean {
     return Array.isArray(request.options.expectedStatus)
         ? (<number[]>request.options.expectedStatus).indexOf(status) > -1
         : request.options.expectedStatus(status);
+}
+
+function createClientError(request: IRequest, error: Error): RequestError {
+    return new RequestError({
+        code: RequestErrorCode.clientError,
+        message: error.message,
+        request: request
+    });
 }
 
 function createErrorForResponse(request: IRequest, response: IResponseContent, message?: string): RequestError {
@@ -228,7 +256,14 @@ function createErrorForResponse(request: IRequest, response: IResponseContent, m
 
 function createEventSourceInvoker(createEventSource: (options: IRequestOptions) => EventSource): IRequestInvoker {
     return request => new Promise((resolve, reject) => {
-        const source = createEventSource(request.options);
+        let source: EventSource;
+        try {
+            source = createEventSource(request.options);
+        }
+        catch (error) {
+            return reject(createClientError(request, <Error>error));
+        }
+
         const onopen = () => {
             source.removeEventListener("open", onopen);
             source.removeEventListener("error", onerror);
@@ -247,34 +282,33 @@ function createEventSourceInvoker(createEventSource: (options: IRequestOptions) 
             source.removeEventListener("open", onopen);
             source.removeEventListener("error", onerror);
     
-            if (source.readyState !== source.CLOSED) {
-                // should not get here but just to be safe
-                source.close();
-            }
+            // an EventSource closes itself when the server gave a response it can't use and otherwise keeps trying to connect,
+            // but some browsers (e.g. Firefox) also close it for some network failures, such as being offline
+            const isOffline = typeof window !== "undefined" && !window.navigator.onLine;
+            const isNetworkFailure = isOffline || source.readyState !== source.CLOSED;
+            source.close();
     
-            // see notes above about native EventSource not including status code - return a generic 400 if a status code is not available
+            // the EventSource polyfill will include the HTTP status if the request returned a non-200 status code and 
+            // is useful if the connection failed for some reason other than a network issue (e.g. unauthorized, invalid endpoint, etc.)
+            // the native EventSource does not provide a status code or any other useful info for a failed connection
             const status: number = (<any>event).status;
             if (status) {
-                // the EventSource polyfill will include the HTTP status if the request returned a non-200 status code and 
-                // is useful if the connection failed for some reason other than a network issue (e.g. unauthorized, invalid endpoint, etc.)
-                reject(createErrorForResponse(request, { headers: {}, status, data: {} }, (<any>event).message));    
+                reject(createErrorForResponse(request, { headers: {}, status, data: {} }, (<any>event).message));
             }
-    
-            // the native EventSource does not provide a status code or any other useful info for a failed connection
-            if (typeof window !== "undefined" && !window.navigator.onLine) {
-                reject({
+            else if (isNetworkFailure) {
+                reject(new RequestError({
                     code: RequestErrorCode.networkUnavailable,
-                    message: "Network unavailable.",
+                    message: (<any>event).message || "Network unavailable.",
                     request: request
-                });
+                }));
             }
-    
-            // if we get here assume there was an issue with the client but we aren't able to determine exactly what
-            reject({
-                code: RequestErrorCode.clientError,
-                message: "Failed to connect to server.",
-                request: request
-            });
+            else {
+                reject(new RequestError({
+                    code: RequestErrorCode.clientError,
+                    message: "Failed to connect to server.",
+                    request: request
+                }));
+            }
         };
     
         source.addEventListener("error", onerror);
@@ -349,17 +383,20 @@ const axiosInvoker: IRequestInvoker = request => new Promise((resolve, reject) =
                     request: request
                 }));                        
             }
-            else {
+            else if (networkErrorCodes.indexOf(error.code || "") > -1) {
                 reject(new RequestError({
-                    code: RequestErrorCode.clientError, 
+                    code: RequestErrorCode.networkUnavailable, 
                     message: error.message,
                     request: request
                 }));
             }
+            else {
+                reject(createClientError(request, error));
+            }
         }
         else {
-            // should never get here...
-            reject(new Error(`Unexpected error from Axios (${error.message})`));
+            // axios passes on errors that are not its own, such as an invalid url
+            reject(createClientError(request, error));
         }
     });
 });
