@@ -77,22 +77,40 @@ async function isOnNpm({ name, version }) {
 }
 
 async function getUnpublishedPackages(tag) {
-    const released = getPackages().filter(({ location }) => succeeds("git", ["cat-file", "-e", `${tag}:${relative(".", location)}/package.json`]));
-    const onNpm = await Promise.all(released.map(isOnNpm));
-    return released.filter((_, index) => !onNpm[index]);
+    const packagesInTag = getPackages().filter(({ location }) => succeeds("git", ["cat-file", "-e", `${tag}:${relative(".", location)}/package.json`]));
+    const onNpm = await Promise.all(packagesInTag.map(isOnNpm));
+    return packagesInTag.filter((_, index) => !onNpm[index]);
+}
+
+function getCommit(reference) {
+    return read("git", ["rev-parse", `${reference}^{commit}`]);
+}
+
+function isCheckedOut(tag) {
+    return hasTag(tag) && getCommit(`refs/tags/${tag}`) === getCommit("HEAD");
 }
 
 function checkIsCheckedOut(tag) {
-    if (read("git", ["rev-parse", "HEAD"]) !== read("git", ["rev-parse", `${tag}^{commit}`])) {
+    if (!isCheckedOut(tag)) {
         throw new Error(`${tag} is not finished, and it is not what is checked out. To finish it, run "git checkout ${tag}" and then "yarn run publish".`);
     }
 }
 
 function createNotFinishedError(tag, error) {
-    return new Error(`${error.message}\n${tag} is not finished. To finish it, run "yarn run publish" again.`);
+    return new Error(`${error.message}\n${tag} is not finished. To finish it, wait a few minutes, because npm can be slow to show an upload, and run "yarn run publish" again.`);
+}
+
+function createNotTaggedError(tag, error) {
+    const nextStep = hasTag(tag)
+        ? `${tag} is already on another commit. If an earlier try left it there, run: git tag --delete ${tag}\nOtherwise, choose another version next time.`
+        : "Before you try again, put right what kept Git from creating the tag.";
+
+    return new Error(`${error.message}\n${tag} was committed but not tagged. To undo the commit, run: git reset --keep HEAD~1\n${nextStep}`);
 }
 
 function createRelease(lastTag) {
+    const lastCommit = getCommit("HEAD");
+
     try {
         run(lerna, ["version", "--force-publish", "--exact", "-m", "chore(release): publish %s", ...versionArguments]);
     }
@@ -103,15 +121,21 @@ function createRelease(lastTag) {
             throw error;
         }
 
-        throw hasTag(tag)
-            ? createNotFinishedError(tag, error)
-            : new Error(`${error.message}\n${tag} was not created. To undo the changed files, run: git restore --staged --worktree .`);
+        if (getCommit("HEAD") === lastCommit) {
+            throw new Error(`${error.message}\n${tag} was not created. To undo the changed files, run: git restore --staged --worktree .`);
+        }
+
+        throw isCheckedOut(tag) ? createNotFinishedError(tag, error) : createNotTaggedError(tag, error);
     }
+}
+
+function getBranch() {
+    return read("git", ["branch", "--show-current"]);
 }
 
 function pushRelease(tag) {
     if (!read("git", ["ls-remote", "origin", `refs/tags/${tag}`])) {
-        const branch = read("git", ["branch", "--show-current"]);
+        const branch = getBranch();
         run("git", ["push", "--atomic", "origin", `refs/tags/${tag}`, ...(branch ? [branch] : [])]);
     }
 }
@@ -130,6 +154,10 @@ function finishRelease(tag, packages) {
     catch (error) {
         throw createNotFinishedError(tag, error);
     }
+
+    if (!getBranch()) {
+        console.log(`\n${tag} is finished and still checked out. To go back to your branch, run: git switch -\nThen run "git push", in case the release commit isn't on GitHub yet.`);
+    }
 }
 
 async function publish() {
@@ -146,6 +174,7 @@ async function publish() {
         console.log(`Finishing ${lastTag} before a new version can be chosen. Packages that npm doesn't have yet: ${unpublished.length}`);
     }
 
+    run("yarn", ["run", "clean"]);
     run("yarn", ["run", "build"]);
 
     if (unpublished.length) {

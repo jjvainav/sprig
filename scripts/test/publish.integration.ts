@@ -107,7 +107,10 @@ describe("publish", () => {
         write("LICENSE", "MIT");
         write("lerna.json", { version: "1.0.0", npmClient: "yarn" });
         write("nx.json", { neverConnectToCloud: true, useDaemonProcess: false });
-        write("package.json", { name: "test", private: true, workspaces: ["packages/*"], scripts: { build: "node --version" } });
+        write("package.json", { name: "test", private: true, workspaces: ["packages/*"], scripts: {
+            build: "for package in packages/*; do mkdir -p $package/dist && touch $package/dist/index.js; done",
+            clean: "rm -rf packages/*/dist"
+        } });
         symlinkSync(resolve(__dirname, "../../node_modules"), path("repository/node_modules"));
         writePackage("app", "1.0.0", { "@test/library": "1.0.0" });
         writePackage("library", "1.0.0");
@@ -137,7 +140,7 @@ describe("publish", () => {
 
     function writePackage(name: string, version: string, dependencies = {}) {
         mkdirSync(path(`repository/packages/${name}`), { recursive: true });
-        write(`packages/${name}/package.json`, { name: `@test/${name}`, version, dependencies, publishConfig: { access: "public" } });
+        write(`packages/${name}/package.json`, { name: `@test/${name}`, version, dependencies, files: ["dist"], publishConfig: { access: "public" } });
     }
 
     function git(...args: string[]) {
@@ -182,18 +185,21 @@ describe("publish", () => {
         expect(git("ls-remote", "origin", "refs/heads/master")).toContain(git("rev-parse", "v1.0.1^{commit}"));
     }
 
-    function addHook(name: string) {
+    function addFailingHook(name: string, script = "exit 1") {
         const hook = path(name);
-        writeFileSync(hook, "#!/bin/sh\nexit 1", { mode: 0o755 });
+        writeFileSync(hook, `#!/bin/sh\n${script}`, { mode: 0o755 });
         return hook;
     }
 
     test("a new version, dependencies first", async () => {
+        mkdirSync(path("repository/packages/app/dist"));
+        write("packages/app/dist/removed.js", "");
+
         const result = await publish();
 
         expect(result).toEqual(success);
         expect(registry.published).toEqual(["@test/library@1.0.1", "@test/app@1.0.1"]);
-        expect(registry.getFiles("@test/app").sort()).toEqual(["package/LICENSE", "package/package.json"]);
+        expect(registry.getFiles("@test/app").sort()).toEqual(["package/LICENSE", "package/dist/index.js", "package/package.json"]);
         expect(registry.getCommit("@test/app", "1.0.1")).toBe(git("rev-parse", "HEAD"));
         expectPushed();
         expect(git("status", "--porcelain")).toBe("");
@@ -225,7 +231,7 @@ describe("publish", () => {
     });
 
     test("again after the push failed", async () => {
-        const hook = addHook("remote.git/hooks/pre-receive");
+        const hook = addFailingHook("remote.git/hooks/pre-receive");
         expect(await publish()).toEqual({ ...failure, output: expect.stringContaining("v1.0.1 is not finished") });
         expect(registry.published).toEqual([]);
         rmSync(hook);
@@ -252,7 +258,7 @@ describe("publish", () => {
     });
 
     test("again after the push failed and newer commits were made", async () => {
-        const hook = addHook("remote.git/hooks/pre-receive");
+        const hook = addFailingHook("remote.git/hooks/pre-receive");
         expect(await publish()).toEqual(failure);
         rmSync(hook);
         commit("newer");
@@ -260,13 +266,13 @@ describe("publish", () => {
         git("checkout", "--quiet", "v1.0.1");
         const result = await publish();
 
-        expect(result).toEqual(success);
+        expect(result).toEqual({ ...success, output: expect.stringContaining("git switch -") });
         expect(registry.published).toEqual(["@test/library@1.0.1", "@test/app@1.0.1"]);
         expect(getRemoteTags()).toEqual(["v1.0.0", "v1.0.1"]);
     });
 
     test("again after the commit failed", async () => {
-        const hook = addHook("repository/.git/hooks/pre-commit");
+        const hook = addFailingHook("repository/.git/hooks/pre-commit");
         expect(await publish()).toEqual({ ...failure, output: expect.stringContaining("git restore --staged --worktree .") });
         rmSync(hook);
 
@@ -274,6 +280,34 @@ describe("publish", () => {
         const result = await publish();
 
         expect(result).toEqual(success);
+        expect(registry.published).toEqual(["@test/library@1.0.1", "@test/app@1.0.1"]);
+        expectPushed();
+    });
+
+    test("again after the tag couldn't be created", async () => {
+        const hook = addFailingHook("repository/.git/hooks/reference-transaction", "! grep --quiet refs/tags/");
+        expect(await publish()).toEqual({ ...failure, output: expect.stringContaining("git reset --keep HEAD~1") });
+        rmSync(hook);
+
+        git("reset", "--keep", "HEAD~1");
+        const result = await publish();
+
+        expect(result).toEqual(success);
+        expect(registry.published).toEqual(["@test/library@1.0.1", "@test/app@1.0.1"]);
+        expectPushed();
+    });
+
+    test("again after the tag was already on another commit", async () => {
+        git("tag", "--annotate", "v1.0.1", "--message", "v1.0.1");
+        commit("newer");
+        const result = await publish();
+        expect(result).toEqual({ ...failure, output: expect.stringContaining("git reset --keep HEAD~1") });
+        expect(result.output).toContain("git tag --delete v1.0.1");
+
+        git("reset", "--keep", "HEAD~1");
+        git("tag", "--delete", "v1.0.1");
+
+        expect(await publish()).toEqual(success);
         expect(registry.published).toEqual(["@test/library@1.0.1", "@test/app@1.0.1"]);
         expectPushed();
     });
