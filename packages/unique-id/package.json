@@ -31,7 +31,7 @@
         "create-id": "node cli.js"
     },
     "dependencies": {
-        "base-x": "4.0.0",
+        "base-x": "4.0.1",
         "uuid": "9.0.0"
     },
     "devDependencies": {
