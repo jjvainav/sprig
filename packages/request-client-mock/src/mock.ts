@@ -46,8 +46,8 @@ const mockAxiosIsError = mocked(axios.isAxiosError).mockImplementation(<T = any,
     return typeof payload === "object" && payload.isAxiosError === true;
 });
 
-const mockRequest = mocked(axios.request);    
-mockRequest.mockImplementation(<T = unknown, R = AxiosResponse<T, any>, D = any>(config: AxiosRequestConfig<D>) => {
+const mockRequest = mocked<(config: AxiosRequestConfig) => AxiosPromise>(axios.request);
+mockRequest.mockImplementation(config => {
     const url = config.url || "/";
     const currentRequest = requests.get(url);
 
@@ -57,7 +57,7 @@ mockRequest.mockImplementation(<T = unknown, R = AxiosResponse<T, any>, D = any>
 
     invokedRequests.push(currentRequest);
 
-    const axiosResponse = toAxiosResponse<T>(currentRequest, getResponse(currentRequest));
+    const axiosResponse = toAxiosResponse(currentRequest, getResponse(currentRequest));
     const isValid = Array.isArray(currentRequest.expectedStatus)
         ? currentRequest.expectedStatus.indexOf(axiosResponse.status) > -1
         : currentRequest.expectedStatus
@@ -65,7 +65,7 @@ mockRequest.mockImplementation(<T = unknown, R = AxiosResponse<T, any>, D = any>
             : axiosResponse.status >= 200 && axiosResponse.status < 300; // default axios behavior
     
     if (isValid) {
-        return Promise.resolve(<R>axiosResponse);
+        return Promise.resolve(axiosResponse);
     }
 
     const error = new Error("mock error") as AxiosError;
@@ -198,7 +198,7 @@ const mockContext: IMockRequestContext = {
         return mockEventSource.mock;
     },
     get mockRequest(): jest.MockContext<AxiosPromise, [AxiosRequestConfig]> { 
-        return <jest.MockContext<AxiosPromise, [AxiosRequestConfig]>>mockRequest.mock;
+        return mockRequest.mock;
     },
     get requests(): IRequestOptions[] {
         return invokedRequests;
@@ -289,7 +289,7 @@ function normalizePath(path: string): string {
     return path;
 }
 
-function toAxiosResponse<T = unknown>(request: IRequestOptions, response: IMockResponse): AxiosResponse<T> {
+function toAxiosResponse(request: IRequestOptions, response: IMockResponse): AxiosResponse {
     return {
         data: response.data || {},
         status: response.status || 200,
