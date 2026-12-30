@@ -2,6 +2,14 @@
     "name": "@sprig/serialization",
     "description": "Provides support for class based JSON serialization/deserialization.",
     "version": "0.2.22",
+    "keywords": [
+        "serialization",
+        "deserialization",
+        "json",
+        "class",
+        "decorators",
+        "typescript"
+    ],
     "license": "MIT",
     "repository": {
         "type": "git",

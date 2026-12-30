@@ -2,6 +2,13 @@
     "name": "@sprig/model-zod",
     "description": "Provides support for validating a model using zod.",
     "version": "0.2.22",
+    "keywords": [
+        "model",
+        "zod",
+        "validation",
+        "schema",
+        "typescript"
+    ],
     "license": "MIT",
     "repository": {
         "type": "git",

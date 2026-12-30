@@ -2,6 +2,12 @@
     "name": "@sprig/store",
     "description": "Provides basic centralized state management for an application.",
     "version": "0.2.22",
+    "keywords": [
+        "store",
+        "state",
+        "state-management",
+        "typescript"
+    ],
     "license": "MIT",
     "repository": {
         "type": "git",

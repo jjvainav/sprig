@@ -2,6 +2,17 @@
     "name": "@sprig/request-client-events",
     "description": "A wrapper for the request client that exposes EventSource events using EventEmitters.",
     "version": "0.2.22",
+    "keywords": [
+        "request-client",
+        "http",
+        "http-client",
+        "rest",
+        "axios",
+        "sse",
+        "server-sent-events",
+        "eventsource",
+        "typescript"
+    ],
     "license": "MIT",
     "repository": {
         "type": "git",
