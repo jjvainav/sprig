@@ -155,13 +155,25 @@ describe("request retry", () => {
         expect(await countRetries({ method }, {}, networkUnavailable)).toBe(expected);
     });
 
-    test("with default options and a body that can only be read once", async () => {
+    test("with a body that can only be read once", async () => {
         const request: Partial<IRequestOptions> = { method: "PUT", data: Readable.from(["hello"]) };
         mockResponse({ status: 408 });
 
         expect(await countRetries(request, {})).toBe(0);
         expect(await countRetries(request, {}, networkUnavailable)).toBe(0);
-        expect(await countRetries(request, { retryResponse: [408] })).toBe(2);
+        expect(await countRetries(request, { retryResponse: [408] })).toBe(0);
+        expect(await countRetries(request, { retryError: () => true })).toBe(0);
+    });
+
+    test("with a request interceptor that creates a new body for each attempt", async () => {
+        mockResponse({ status: 408 });
+
+        const newBody: IRequestInterceptor = context => context.next({
+            ...context,
+            request: Object.assign(context.request.withHeader("X-Test", "1"), { options: { ...context.request.options, data: Readable.from(["hello"]) } })
+        });
+
+        expect(await countRetries({ method: "PUT" }, {}, newBody)).toBe(2);
     });
 
     test("with options that ask to retry a POST", async () => {
