@@ -2,6 +2,13 @@
     "name": "@sprig/immutable-collection",
     "description": "An immutable collection of objects.",
     "version": "0.2.22",
+    "keywords": [
+        "immutable",
+        "collection",
+        "map",
+        "filter",
+        "typescript"
+    ],
     "license": "MIT",
     "repository": {
         "type": "git",

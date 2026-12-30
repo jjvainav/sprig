@@ -1,6 +1,16 @@
 {
     "name": "@sprig/edit-store",
+    "description": "A store extension for changing state with edit operations that can be reversed.",
     "version": "0.2.22",
+    "keywords": [
+        "edit",
+        "store",
+        "state",
+        "state-management",
+        "undo",
+        "immutable",
+        "typescript"
+    ],
     "license": "MIT",
     "repository": {
         "type": "git",

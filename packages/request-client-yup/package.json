@@ -2,6 +2,17 @@
     "name": "@sprig/request-client-yup",
     "description": "Provides a request client response handler for validating response data using yup.",
     "version": "0.2.22",
+    "keywords": [
+        "request-client",
+        "http",
+        "http-client",
+        "rest",
+        "axios",
+        "yup",
+        "validation",
+        "schema",
+        "typescript"
+    ],
     "license": "MIT",
     "repository": {
         "type": "git",

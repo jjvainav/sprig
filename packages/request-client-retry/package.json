@@ -2,6 +2,16 @@
     "name": "@sprig/request-client-retry",
     "description": "A retry interceptor for the request client.",
     "version": "0.2.22",
+    "keywords": [
+        "request-client",
+        "http",
+        "http-client",
+        "rest",
+        "axios",
+        "retry",
+        "resilience",
+        "typescript"
+    ],
     "license": "MIT",
     "repository": {
         "type": "git",

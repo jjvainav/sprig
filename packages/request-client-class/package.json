@@ -2,6 +2,15 @@
     "name": "@sprig/request-client-class",
     "description": "Provides a simple base class for wrapping a request client and expose resources as functions.",
     "version": "0.2.22",
+    "keywords": [
+        "request-client",
+        "http",
+        "http-client",
+        "rest",
+        "axios",
+        "api-client",
+        "typescript"
+    ],
     "license": "MIT",
     "repository": {
         "type": "git",

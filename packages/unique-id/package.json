@@ -2,6 +2,13 @@
     "name": "@sprig/unique-id",
     "description": "Node.js package for generating base62 encoded uuids.",
     "version": "0.2.22",
+    "keywords": [
+        "id",
+        "unique-id",
+        "uuid",
+        "base62",
+        "short-id"
+    ],
     "license": "MIT",
     "repository": {
         "type": "git",

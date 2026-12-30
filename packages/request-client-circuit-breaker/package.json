@@ -2,6 +2,16 @@
     "name": "@sprig/request-client-circuit-breaker",
     "description": "Request client interceptors for circuit breaker support.",
     "version": "0.2.22",
+    "keywords": [
+        "request-client",
+        "http",
+        "http-client",
+        "rest",
+        "axios",
+        "circuit-breaker",
+        "resilience",
+        "typescript"
+    ],
     "license": "MIT",
     "repository": {
         "type": "git",
