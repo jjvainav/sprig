@@ -67,8 +67,7 @@ const defaultRecordError = (error: RequestError) =>
  * additional bits will be set starting at index 0 overwriting previous bits.
  */
 class BitRing {
-    // numbers in javascript are 64 bit floating point numbers
-    private readonly words: number[];
+    private readonly bits: boolean[] = [];
     private currentIndex = 0;
     private _cardinality = 0;
     private _count = 0;
@@ -82,11 +81,6 @@ class BitRing {
         }
 
         this.capacity = capacity;
-        const wordsArraySize = this.getWordIndex(this.capacity - 1) + 1;
-        this.words = new Array(wordsArraySize);
-        for (let i = 0; i < wordsArraySize; i++) {
-            this.words[i] = 0;
-        }
     }
 
     /** Gets the number of bits set to true. */
@@ -105,9 +99,10 @@ class BitRing {
             this._count++;
         }
 
-        const previous = this.setBitAtIndex(this.currentIndex++, value);
+        const previous = this.bits[this.currentIndex] ? 1 : 0;
         const current = value ? 1 : 0;
 
+        this.bits[this.currentIndex++] = value;
         this._cardinality = this._cardinality - previous + current;
 
         if (this.currentIndex === this.capacity) {
@@ -116,27 +111,6 @@ class BitRing {
 
         return this.cardinality;
     }
-
-    private setBitAtIndex(bitIndex: number, value: boolean): number {
-        const wordIndex = this.getWordIndex(bitIndex);
-        const bitMask = 1 << bitIndex;
-        const previous = (this.words[wordIndex] & bitMask) !== 0 ? 1 : 0;
-
-        if (value) {
-            this.words[wordIndex] |= bitMask;
-        }
-        else {
-            this.words[wordIndex] &= ~bitMask;
-        }
-
-        return previous;
-    }
-
-    private getWordIndex(bitIndex: number): number {
-        // 64 bits per big int - need to determine the index in the words array for the
-        // given bit index, e.g. bit index of 65 would be index 1 in the words array
-        return bitIndex >> 6;
-    }    
 }
 
 /** Tracks the number of successful and failed calls for the Circuit Breaker. */
