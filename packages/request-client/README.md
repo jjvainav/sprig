@@ -139,6 +139,8 @@ const response = await client.stream({ url: "https://example.com/events" })
     .invoke();
 ```
 
+This client only connects to a server whose certificate is trusted. When the certificate comes from a private authority, set [`NODE_EXTRA_CA_CERTS`](https://nodejs.org/api/cli.html#node_extra_ca_certsfile) to the authority's certificate. `NODE_TLS_REJECT_UNAUTHORIZED=0` doesn't turn the check off for event streams.
+
 ## Related packages
 
 | Package | What it adds |

@@ -22,7 +22,7 @@ describe("event stream over https", () => {
             res.flushHeaders();
         });
 
-        await new Promise<void>(resolve => server.listen(0, "localhost", resolve));
+        await new Promise<void>(resolve => server.listen(0, "127.0.0.1", resolve));
         url = `https://localhost:${(server.address() as AddressInfo).port}`;
     });
 
@@ -51,6 +51,15 @@ describe("event stream over https", () => {
     });
 
     test("with a certificate that is not trusted", async () => {
+        await expect(openStream()).rejects.toMatchObject({ code: RequestErrorCode.clientError });
+
+        expect(authorizations).toEqual([]);
+    });
+
+    test("with a trusted certificate for another host", async () => {
+        globalAgent.options.ca = cert;
+        url = url.replace("localhost", "127.0.0.1");
+
         await expect(openStream()).rejects.toMatchObject({ code: RequestErrorCode.clientError });
 
         expect(authorizations).toEqual([]);
