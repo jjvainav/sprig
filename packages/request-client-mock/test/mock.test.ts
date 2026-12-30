@@ -119,6 +119,18 @@ describe("client request mock", () => {
         expect(result.data.foo).toBe("bar");
     });  
     
+    test.each([
+        ["a full address", "http://localhost/foo", "http://localhost/foo"],
+        ["a full address for a request with only a path", "http://localhost/foo", "/foo"],
+        ["a path that starts with two slashes", "//foo/bar", "http://localhost//foo/bar"]
+    ])("mock response with %s", async (_, path, url) => {
+        mockResponse({ path, data: { foo: "bar" } });
+
+        const result = await client.request({ method: "GET", url }).invoke();
+
+        expect(result.data.foo).toBe("bar");
+    });
+
     test("mock response with unknown path", async () => {
         mockResponse({ 
             status: 200,
