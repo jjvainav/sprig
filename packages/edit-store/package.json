@@ -33,6 +33,5 @@
         "@sprig/edit-operation": "0.2.23",
         "@sprig/immutable-collection": "0.2.23",
         "@sprig/store": "0.2.23"
-    },
-    "gitHead": "2c2c7e8d2881f9412daeecb9ee8afaadf722eef2"
+    }
 }

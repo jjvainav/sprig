@@ -37,6 +37,5 @@
     },
     "devDependencies": {
         "@sprig/request-client-mock": "0.2.23"
-    },
-    "gitHead": "2c2c7e8d2881f9412daeecb9ee8afaadf722eef2"
+    }
 }
