@@ -212,10 +212,10 @@ export function isExpectedStatus(request: IRequest, status: number): boolean {
         : request.options.expectedStatus(status);
 }
 
-function createClientError(request: IRequest, error: unknown): RequestError {
+function createClientError(request: IRequest, error: Error): RequestError {
     return new RequestError({
         code: RequestErrorCode.clientError,
-        message: error instanceof Error ? error.message : String(error),
+        message: error.message,
         request: request
     });
 }
@@ -261,7 +261,7 @@ function createEventSourceInvoker(createEventSource: (options: IRequestOptions) 
             source = createEventSource(request.options);
         }
         catch (error) {
-            return reject(createClientError(request, error));
+            return reject(createClientError(request, <Error>error));
         }
 
         const onopen = () => {
@@ -282,8 +282,10 @@ function createEventSourceInvoker(createEventSource: (options: IRequestOptions) 
             source.removeEventListener("open", onopen);
             source.removeEventListener("error", onerror);
     
-            // an EventSource keeps trying to connect after a network failure and only closes itself when the server gave a response it can't use
-            const isNetworkFailure = source.readyState !== source.CLOSED;
+            // an EventSource closes itself when the server gave a response it can't use and otherwise keeps trying to connect,
+            // but some browsers (e.g. Firefox) also close it for some network failures, such as being offline
+            const isOffline = typeof window !== "undefined" && !window.navigator.onLine;
+            const isNetworkFailure = isOffline || source.readyState !== source.CLOSED;
             source.close();
     
             // the EventSource polyfill will include the HTTP status if the request returned a non-200 status code and 

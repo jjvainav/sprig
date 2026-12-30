@@ -1,4 +1,4 @@
-import { IResponse, IResponseInterceptor, RequestError, RequestErrorCode, IResponseInterceptorContext } from "@sprig/request-client";
+import { IRequestOptions, IResponse, IResponseInterceptor, RequestError, RequestErrorCode, IResponseInterceptorContext } from "@sprig/request-client";
 
 export type RetryEvent = { response?: IResponse, error?: RequestError };
 type NotOptional<T> = { readonly [key in keyof T]-?: T[key] };
@@ -9,7 +9,7 @@ export interface IRetryOptions {
     /** 
      * Determines if a request should be retried for an error; this decides for every method. By default, a GET, PUT, or DELETE 
      * is retried when the network is unavailable or the request timed out. A POST or PATCH is not because the server may already 
-     * have acted on it and doing so again could have a different result.
+     * have acted on it and doing so again could have a different result, and neither is a request that sends a stream because it can only be read once.
      */
     readonly retryError?: (error: RequestError) => boolean;
     /** Determines if a request should be retried for a response, either by status code or a callback; this decides for every method. By default, no response is retried. */
@@ -20,10 +20,12 @@ export interface IRetryOptions {
 const defaultRetryAttempts = 3;
 const defaultRetryDelay = 0;
 const defaultRetryOn = () => Promise.resolve();
-// methods that have the same result when the server receives the request more than once
-const repeatableMethods = ["GET", "PUT", "DELETE"];
+const idempotentMethods = ["GET", "PUT", "DELETE"];
+// a node stream can only be read once so sending it again would send an empty or incomplete body
+const isStream = (data: any) => !!data && typeof data.pipe === "function";
+const isRepeatable = (options: IRequestOptions) => idempotentMethods.indexOf(options.method || "GET") > -1 && !isStream(options.data);
 const defaultRetryError = (error: RequestError) => 
-    repeatableMethods.indexOf(error.request.options.method || "GET") > -1 && 
+    isRepeatable(error.request.options) && 
     (error.code === RequestErrorCode.networkUnavailable || error.code === RequestErrorCode.timeout);
 // by default do not retry for a failed response, this most likely indicates an error on the server and a retry probably won't be successful
 const defaultRetryResponse = () => false;

@@ -1,6 +1,7 @@
 // in order for the mock to work it must be imported first
 import { mockClear, mockResponse } from "@sprig/request-client-mock";
 import client, { IRequestInterceptor, IRequestOptions, RequestError, RequestErrorCode } from "@sprig/request-client/dist/polyfill";
+import { Readable } from "stream";
 import { IRetryOptions, retry } from "../src"
 
 const networkUnavailable: IRequestInterceptor = context => context.reject(new RequestError({
@@ -9,13 +10,10 @@ const networkUnavailable: IRequestInterceptor = context => context.reject(new Re
     request: context.request
 }));
 
-async function countRetries(method: IRequestOptions["method"], options: IRetryOptions, ...interceptors: IRequestInterceptor[]): Promise<number> {
+async function countRetries(request: Partial<IRequestOptions>, options: IRetryOptions, ...interceptors: IRequestInterceptor[]): Promise<number> {
     let count = 0;
-    const request = interceptors.reduce(
-        (request, interceptor) => request.use(interceptor), 
-        client.request({ method, url: "http://localhost" }));
-
-    await expect(request
+    await expect(interceptors
+        .reduce((request, interceptor) => request.use(interceptor), client.request({ url: "http://localhost", ...request }))
         .withResponseInterceptor(retry({ ...options, attempts: 2, on: async () => { count++; } }))
         .invoke()).rejects.toBeInstanceOf(RequestError);
 
@@ -149,19 +147,28 @@ describe("request retry", () => {
         ["PATCH", 0]
     ])("with default options and method %s", async (method, expected) => {
         mockResponse({ status: 408 });
-        expect(await countRetries(method, {})).toBe(expected);
+        expect(await countRetries({ method }, {})).toBe(expected);
 
         mockResponse({ status: 504 });
-        expect(await countRetries(method, {})).toBe(expected);
+        expect(await countRetries({ method }, {})).toBe(expected);
 
-        expect(await countRetries(method, {}, networkUnavailable)).toBe(expected);
+        expect(await countRetries({ method }, {}, networkUnavailable)).toBe(expected);
+    });
+
+    test("with default options and a body that can only be read once", async () => {
+        const request: Partial<IRequestOptions> = { method: "PUT", data: Readable.from(["hello"]) };
+        mockResponse({ status: 408 });
+
+        expect(await countRetries(request, {})).toBe(0);
+        expect(await countRetries(request, {}, networkUnavailable)).toBe(0);
+        expect(await countRetries(request, { retryResponse: [408] })).toBe(2);
     });
 
     test("with options that ask to retry a POST", async () => {
         mockResponse({ status: 408 });
 
-        expect(await countRetries("POST", { retryResponse: [408] })).toBe(2);
-        expect(await countRetries("POST", { retryError: error => error.code === RequestErrorCode.timeout })).toBe(2);
+        expect(await countRetries({ method: "POST" }, { retryResponse: [408] })).toBe(2);
+        expect(await countRetries({ method: "POST" }, { retryError: error => error.code === RequestErrorCode.timeout })).toBe(2);
     });
 
     test("with a method changed by a request interceptor", async () => {
@@ -172,6 +179,6 @@ describe("request retry", () => {
             request: Object.assign(context.request.withHeader("X-Test", "1"), { options: { ...context.request.options, method: "POST" } })
         });
 
-        expect(await countRetries("GET", {}, post)).toBe(0);
+        expect(await countRetries({ method: "GET" }, {}, post)).toBe(0);
     });
 });
