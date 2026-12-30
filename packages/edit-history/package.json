@@ -1,6 +1,15 @@
 {
     "name": "@sprig/edit-history",
+    "description": "Undo and redo for edits published through an edit queue.",
     "version": "0.2.22",
+    "keywords": [
+        "undo",
+        "redo",
+        "undo-redo",
+        "history",
+        "edit",
+        "typescript"
+    ],
     "license": "MIT",
     "repository": {
         "type": "git",

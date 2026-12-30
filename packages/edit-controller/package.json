@@ -2,6 +2,14 @@
     "name": "@sprig/edit-controller",
     "description": "Provides a mediator for managing applying and synchronizing edits for an edit model with a remote server.",
     "version": "0.2.22",
+    "keywords": [
+        "edit",
+        "sync",
+        "synchronization",
+        "collaboration",
+        "model",
+        "typescript"
+    ],
     "license": "MIT",
     "repository": {
         "type": "git",

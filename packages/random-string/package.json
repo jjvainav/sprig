@@ -2,6 +2,14 @@
     "name": "@sprig/random-string",
     "description": "Node.js package for generating cryptographic random strings.",
     "version": "0.2.22",
+    "keywords": [
+        "random",
+        "string",
+        "random-string",
+        "crypto",
+        "base62",
+        "token"
+    ],
     "license": "MIT",
     "repository": {
         "type": "git",

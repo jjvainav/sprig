@@ -2,6 +2,14 @@
     "name": "@sprig/immutable-array",
     "description": "Provides functionality for working with immutable arrays.",
     "version": "0.2.22",
+    "keywords": [
+        "immutable",
+        "array",
+        "insert",
+        "remove",
+        "replace",
+        "typescript"
+    ],
     "license": "MIT",
     "repository": {
         "type": "git",

@@ -2,6 +2,15 @@
     "name": "@sprig/event-emitter-dom",
     "description": "Event emitter class extensions for DOM events.",
     "version": "0.2.22",
+    "keywords": [
+        "event",
+        "events",
+        "event-emitter",
+        "dom",
+        "dom-events",
+        "browser",
+        "typescript"
+    ],
     "license": "MIT",
     "repository": {
         "type": "git",

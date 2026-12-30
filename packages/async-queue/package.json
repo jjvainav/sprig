@@ -1,6 +1,15 @@
 {
     "name": "@sprig/async-queue",
+    "description": "Runs async tasks in order or concurrently, with support for pausing, resuming and aborting.",
     "version": "0.2.22",
+    "keywords": [
+        "async",
+        "queue",
+        "task-queue",
+        "promise",
+        "concurrency",
+        "typescript"
+    ],
     "license": "MIT",
     "repository": {
         "type": "git",

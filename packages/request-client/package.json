@@ -2,6 +2,18 @@
     "name": "@sprig/request-client",
     "description": "A client for making REST API requests built on top of axios.",
     "version": "0.2.22",
+    "keywords": [
+        "http",
+        "http-client",
+        "request",
+        "rest",
+        "rest-client",
+        "api-client",
+        "axios",
+        "interceptor",
+        "eventsource",
+        "typescript"
+    ],
     "license": "MIT",
     "repository": {
         "type": "git",

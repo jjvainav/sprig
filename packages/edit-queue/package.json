@@ -1,6 +1,14 @@
 {
     "name": "@sprig/edit-queue",
+    "description": "Queues edit operations and dispatches them through one or more channels.",
     "version": "0.2.22",
+    "keywords": [
+        "edit",
+        "queue",
+        "dispatcher",
+        "channel",
+        "typescript"
+    ],
     "license": "MIT",
     "repository": {
         "type": "git",
