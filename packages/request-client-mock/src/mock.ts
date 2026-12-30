@@ -198,7 +198,7 @@ const mockContext: IMockRequestContext = {
         return mockEventSource.mock;
     },
     get mockRequest(): jest.MockContext<AxiosPromise, [AxiosRequestConfig]> { 
-        return <jest.MockContext<AxiosPromise, [AxiosRequestConfig]>>mockRequest.mock;
+        return mockRequest.mock;
     },
     get requests(): IRequestOptions[] {
         return invokedRequests;
@@ -289,7 +289,7 @@ function normalizePath(path: string): string {
     return path;
 }
 
-function toAxiosResponse<T = unknown>(request: IRequestOptions, response: IMockResponse): AxiosResponse<T> {
+function toAxiosResponse(request: IRequestOptions, response: IMockResponse): AxiosResponse {
     return {
         data: response.data || {},
         status: response.status || 200,

@@ -12,7 +12,7 @@ export enum RequestErrorCode {
     httpError = "http-error",
 	/** Indicates that a request failed due to an error in the request client. */
     clientError = "client-error",
-    /** Indicates that the server could not be reached or the connection dropped before the full response was received. */
+    /** Indicates that the server could not be reached or the connection dropped before the full response was received. A response known to have an unexpected status is reported by that status instead. */
     networkUnavailable = "network-unavailable",
     /** Indicates that the request could not be made because the target service is currently unavailable. */
 	serviceUnavailable = "service-unavailable",    
