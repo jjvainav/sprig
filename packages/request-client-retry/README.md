@@ -10,7 +10,7 @@ npm install @sprig/request-client @sprig/request-client-retry
 
 ## Usage
 
-By default, a request is retried up to 3 times when it times out or the network is unavailable.
+By default, a request is retried up to 3 times when it times out.
 
 ```ts
 import client from "@sprig/request-client";

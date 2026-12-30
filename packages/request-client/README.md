@@ -45,14 +45,15 @@ const response = await client.request({
 A request rejects with a `RequestError` when it fails or its status isn't 2xx.
 
 ```ts
-import client, { RequestError, RequestErrorCode } from "@sprig/request-client";
+import client, { RequestError } from "@sprig/request-client";
 
 try {
     await client.request({ url: "https://example.com/users/1" }).invoke();
 }
 catch (err) {
-    if (err instanceof RequestError && err.code === RequestErrorCode.httpError) {
-        console.log(err.response?.status, err.response?.data);
+    if (err instanceof RequestError) {
+        // response is defined when the server replied
+        console.log(err.code, err.response?.status, err.response?.data);
     }
 }
 ```
@@ -128,7 +129,7 @@ const source: EventSource = response.data;
 source.onmessage = event => console.log(event.data);
 ```
 
-On Node.js, or to send headers with the stream, import the client that includes an `EventSource` polyfill:
+On Node.js, import the client that includes an `EventSource` polyfill. It can also send headers with the stream. To bundle it for a browser, add polyfills for the Node.js modules it uses, such as `http`.
 
 ```ts
 import client from "@sprig/request-client/dist/polyfill";

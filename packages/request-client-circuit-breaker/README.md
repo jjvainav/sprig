@@ -20,7 +20,9 @@ const breaker = createCircuitBreaker({
     name: "users",
     bufferSizeClosed: 20, // look at the last 20 responses
     threshold: 50,        // open when 50% of them failed
-    openDuration: 10000   // try the service again after 10 seconds
+    openDuration: 10000,  // try the service again after 10 seconds
+    // count a request as failed when it gets no response or a 5xx status
+    recordError: error => !error.response || error.response.status >= 500
 });
 
 function getUser(id: number) {
@@ -28,6 +30,8 @@ function getUser(id: number) {
     return useCircuitBreaker(request, breaker).invoke();
 }
 ```
+
+Without `recordError`, only timeouts and the statuses 408, 451, 503 and 504 count as failures.
 
 While the circuit is open, requests reject with a `RequestError`:
 
@@ -42,20 +46,6 @@ catch (err) {
         console.log(breaker.state); // "open"
     }
 }
-```
-
-## Choose what counts as a failure
-
-By default, a failure is a timeout, or a network or service that is unavailable. Use `recordError` to change that:
-
-```ts
-import { createCircuitBreaker } from "@sprig/request-client-circuit-breaker";
-
-const breaker = createCircuitBreaker({
-    name: "users",
-    bufferSizeClosed: 20,
-    recordError: error => !error.response || error.response.status >= 500
-});
 ```
 
 ## Share a circuit breaker by name
