@@ -2,7 +2,7 @@
 import { mockClear, mockResponse } from "@sprig/request-client-mock";
 import client, { RequestErrorCode } from "@sprig/request-client/dist/polyfill";
 import { retry } from "@sprig/request-client-retry";
-import { CircuitBreakerState, createCircuitBreaker, useCircuitBreaker } from "../src"
+import { CircuitBreakerState, createCircuitBreaker, ICircuitBreaker, useCircuitBreaker } from "../src"
 
 describe("request circuit breaker", () => { 
     beforeEach(() => {
@@ -291,4 +291,43 @@ describe("request circuit breaker", () => {
             expect(circuitBreaker.state).toBe(CircuitBreakerState.closed);
         }        
     });    
+
+    test("with default buffer size when every request fails", async () => {
+        const circuitBreaker = createCircuitBreaker({ name: "test", threshold: 100 });
+
+        await sendRequests(circuitBreaker, { status: 503, count: 99 });
+
+        expect(circuitBreaker.metrics.count).toBe(99);
+        expect(circuitBreaker.metrics.failureCount).toBe(99);
+        expect(circuitBreaker.state).toBe(CircuitBreakerState.closed);
+
+        await sendRequests(circuitBreaker, { status: 503, count: 1 });
+
+        expect(circuitBreaker.state).toBe(CircuitBreakerState.open);
+    });
+
+    test("with large buffer size when new responses replace the oldest", async () => {
+        const circuitBreaker = createCircuitBreaker({ name: "test", threshold: 90, bufferSizeClosed: 100 });
+
+        await sendRequests(circuitBreaker, { status: 503, count: 50 });
+        await sendRequests(circuitBreaker, { status: 200, count: 50 });
+
+        expect(circuitBreaker.metrics.count).toBe(100);
+        expect(circuitBreaker.metrics.failureCount).toBe(50);
+
+        await sendRequests(circuitBreaker, { status: 200, count: 40 });
+
+        expect(circuitBreaker.metrics.count).toBe(100);
+        expect(circuitBreaker.metrics.failureCount).toBe(10);
+        expect(circuitBreaker.metrics.failureRate).toBe(10);
+    });
 });
+
+async function sendRequests(circuitBreaker: ICircuitBreaker, options: { readonly status: number, readonly count: number }): Promise<void> {
+    mockResponse({ status: options.status });
+
+    for (let i = 0; i < options.count; i++) {
+        const request = client.request({ method: "GET", url: "http://localhost" });
+        await useCircuitBreaker(request, circuitBreaker).invoke().catch(() => {});
+    }
+}
