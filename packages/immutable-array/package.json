@@ -26,6 +26,5 @@
     "scripts": {
         "build": "tsc",
         "clean": "rimraf ./dist && rimraf tsconfig.tsbuildinfo"
-    },
-    "gitHead": "2c2c7e8d2881f9412daeecb9ee8afaadf722eef2"
+    }
 }
