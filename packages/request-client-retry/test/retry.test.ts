@@ -1,7 +1,26 @@
 // in order for the mock to work it must be imported first
 import { mockClear, mockResponse } from "@sprig/request-client-mock";
-import client, { RequestErrorCode } from "@sprig/request-client/dist/polyfill";
-import { retry } from "../src"
+import client, { IRequestInterceptor, IRequestOptions, RequestError, RequestErrorCode } from "@sprig/request-client/dist/polyfill";
+import { IRetryOptions, retry } from "../src"
+
+const networkUnavailable: IRequestInterceptor = context => context.reject(new RequestError({
+    code: RequestErrorCode.networkUnavailable,
+    message: "Network unavailable.",
+    request: context.request
+}));
+
+async function countRetries(method: IRequestOptions["method"], options: IRetryOptions, ...interceptors: IRequestInterceptor[]): Promise<number> {
+    let count = 0;
+    const request = interceptors.reduce(
+        (request, interceptor) => request.use(interceptor), 
+        client.request({ method, url: "http://localhost" }));
+
+    await expect(request
+        .withResponseInterceptor(retry({ ...options, attempts: 2, on: async () => { count++; } }))
+        .invoke()).rejects.toBeInstanceOf(RequestError);
+
+    return count;
+}
 
 describe("request retry", () => { 
     beforeEach(() => {
@@ -119,5 +138,40 @@ describe("request retry", () => {
 
         expect(count).toBe(1);
         expect(response.status).toBe(200);
-    });  
+    });
+
+    test.each<[IRequestOptions["method"], number]>([
+        [undefined, 2],
+        ["GET", 2],
+        ["PUT", 2],
+        ["DELETE", 2],
+        ["POST", 0],
+        ["PATCH", 0]
+    ])("with default options and method %s", async (method, expected) => {
+        mockResponse({ status: 408 });
+        expect(await countRetries(method, {})).toBe(expected);
+
+        mockResponse({ status: 504 });
+        expect(await countRetries(method, {})).toBe(expected);
+
+        expect(await countRetries(method, {}, networkUnavailable)).toBe(expected);
+    });
+
+    test("with options that ask to retry a POST", async () => {
+        mockResponse({ status: 408 });
+
+        expect(await countRetries("POST", { retryResponse: [408] })).toBe(2);
+        expect(await countRetries("POST", { retryError: error => error.code === RequestErrorCode.timeout })).toBe(2);
+    });
+
+    test("with a method changed by a request interceptor", async () => {
+        mockResponse({ status: 408 });
+
+        const post: IRequestInterceptor = context => context.next({
+            ...context,
+            request: Object.assign(context.request.withHeader("X-Test", "1"), { options: { ...context.request.options, method: "POST" } })
+        });
+
+        expect(await countRetries("GET", {}, post)).toBe(0);
+    });
 });
