@@ -6,7 +6,7 @@ const base62 = baseX("0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUV
 
 /** Creates a base62 encoded uuid with an optional length. */
 module.exports = function createId(len) {
-    const buffer = Buffer.alloc(16);
+    const buffer = new Uint8Array(16);
     uuid(null, buffer, 0);
 
     var id = base62.encode(buffer);
