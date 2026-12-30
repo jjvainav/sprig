@@ -1,7 +1,7 @@
 {
     "name": "@sprig/model-zod",
     "description": "Provides support for validating a model using zod.",
-    "version": "0.2.22",
+    "version": "0.2.23",
     "keywords": [
         "model",
         "zod",
@@ -28,7 +28,7 @@
         "test": "jest"
     },
     "dependencies": {
-        "@sprig/model": "0.2.22",
+        "@sprig/model": "0.2.23",
         "zod": "3.21.4"
     },
     "gitHead": "2c2c7e8d2881f9412daeecb9ee8afaadf722eef2"

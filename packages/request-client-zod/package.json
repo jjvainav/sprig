@@ -1,7 +1,7 @@
 {
     "name": "@sprig/request-client-zod",
     "description": "Provides a request client response handler for validating response data using zod.",
-    "version": "0.2.22",
+    "version": "0.2.23",
     "keywords": [
         "request-client",
         "http",
@@ -32,11 +32,11 @@
         "test": "jest"
     },
     "dependencies": {
-        "@sprig/request-client": "0.2.22",
+        "@sprig/request-client": "0.2.23",
         "zod": "3.21.4"
     },
     "devDependencies": {
-        "@sprig/request-client-mock": "0.2.22"
+        "@sprig/request-client-mock": "0.2.23"
     },
     "gitHead": "2c2c7e8d2881f9412daeecb9ee8afaadf722eef2"
 }

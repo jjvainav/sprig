@@ -1,7 +1,7 @@
 {
     "name": "@sprig/request-client-class",
     "description": "Provides a simple base class for wrapping a request client and expose resources as functions.",
-    "version": "0.2.22",
+    "version": "0.2.23",
     "keywords": [
         "request-client",
         "http",
@@ -29,7 +29,7 @@
         "clean": "rimraf ./dist && rimraf tsconfig.tsbuildinfo"
     },
     "dependencies": {
-        "@sprig/request-client": "0.2.22"
+        "@sprig/request-client": "0.2.23"
     },
     "gitHead": "2c2c7e8d2881f9412daeecb9ee8afaadf722eef2"
 }

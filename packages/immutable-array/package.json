@@ -1,7 +1,7 @@
 {
     "name": "@sprig/immutable-array",
     "description": "Provides functionality for working with immutable arrays.",
-    "version": "0.2.22",
+    "version": "0.2.23",
     "keywords": [
         "immutable",
         "array",

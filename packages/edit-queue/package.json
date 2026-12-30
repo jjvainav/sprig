@@ -1,7 +1,7 @@
 {
     "name": "@sprig/edit-queue",
     "description": "Queues edit operations and dispatches them through one or more channels.",
-    "version": "0.2.22",
+    "version": "0.2.23",
     "keywords": [
         "edit",
         "queue",
@@ -28,8 +28,8 @@
         "test": "jest"
     },
     "dependencies": {
-        "@sprig/async-queue": "0.2.22",
-        "@sprig/edit-operation": "0.2.22"
+        "@sprig/async-queue": "0.2.23",
+        "@sprig/edit-operation": "0.2.23"
     },
     "gitHead": "2c2c7e8d2881f9412daeecb9ee8afaadf722eef2"
 }

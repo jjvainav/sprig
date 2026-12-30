@@ -1,7 +1,7 @@
 {
     "name": "@sprig/store",
     "description": "Provides basic centralized state management for an application.",
-    "version": "0.2.22",
+    "version": "0.2.23",
     "keywords": [
         "store",
         "state",
@@ -27,7 +27,7 @@
         "test": "jest"
     },
     "dependencies": {
-        "@sprig/event-emitter": "0.2.22"
+        "@sprig/event-emitter": "0.2.23"
     },
     "gitHead": "2c2c7e8d2881f9412daeecb9ee8afaadf722eef2"
 }

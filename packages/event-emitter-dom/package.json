@@ -1,7 +1,7 @@
 {
     "name": "@sprig/event-emitter-dom",
     "description": "Event emitter class extensions for DOM events.",
-    "version": "0.2.22",
+    "version": "0.2.23",
     "keywords": [
         "event",
         "events",
@@ -30,7 +30,7 @@
         "test": "jest"
     },
     "dependencies": {
-        "@sprig/event-emitter": "0.2.22"
+        "@sprig/event-emitter": "0.2.23"
     },
     "devDependencies": {
         "jest-environment-jsdom": "29.5.0"

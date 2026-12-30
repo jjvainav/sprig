@@ -1,7 +1,7 @@
 {
     "name": "@sprig/edit-history",
     "description": "Undo and redo for edits published through an edit queue.",
-    "version": "0.2.22",
+    "version": "0.2.23",
     "keywords": [
         "undo",
         "redo",
@@ -29,9 +29,9 @@
         "test": "jest --runInBand"
     },
     "dependencies": {
-        "@sprig/edit-operation": "0.2.22",
-        "@sprig/edit-queue": "0.2.22",
-        "@sprig/event-emitter": "0.2.22"
+        "@sprig/edit-operation": "0.2.23",
+        "@sprig/edit-queue": "0.2.23",
+        "@sprig/event-emitter": "0.2.23"
     },
     "gitHead": "2c2c7e8d2881f9412daeecb9ee8afaadf722eef2"
 }

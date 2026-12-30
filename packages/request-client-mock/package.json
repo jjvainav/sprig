@@ -1,7 +1,7 @@
 {
     "name": "@sprig/request-client-mock",
     "description": "Provides jest mock support for the request client.",
-    "version": "0.2.22",
+    "version": "0.2.23",
     "keywords": [
         "request-client",
         "http",
@@ -35,7 +35,7 @@
         "test": "jest"
     },
     "dependencies": {
-        "@sprig/request-client": "0.2.22",
+        "@sprig/request-client": "0.2.23",
         "axios": "1.23.0",
         "eventsource": "2.0.2",
         "http-status-codes": "2.2.0"
