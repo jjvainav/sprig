@@ -168,6 +168,18 @@ function toAxiosResponse(response: IMockAxiosResponse): AxiosResponse {
 }
 
 describe("request", () => {
+    test.each([
+        [undefined, 5000],
+        [0, 0],
+        [1200, 1200]
+    ])("passes timeout %s to axios with the correct default", async (timeout, expected) => {
+        const invocation = mockAxiosResponse({ status: 200 });
+
+        await client.request({ url: "http://localhost", timeout }).invoke();
+
+        expect(invocation.calls[0][0].timeout).toBe(expected);
+    });
+
     test("with success status", async () => {
         mockAxiosResponse({ status: 200 });
 
