@@ -180,6 +180,31 @@ describe("request", () => {
         expect(result.status).toBe(200);
     });
 
+    test("uses a 5 second timeout when timeout is not provided", async () => {
+        const mock = mockAxiosResponse({ status: 200 });
+
+        await client.request({ url: "http://localhost" }).invoke();
+
+        expect(mock.calls).toHaveLength(1);
+        expect(mock.calls[0][0].timeout).toBe(5000);
+    });
+
+    test("passes an explicit timeout through to axios", async () => {
+        const mock = mockAxiosResponse({ status: 200 });
+
+        await client.request({ url: "http://localhost", timeout: 100 }).invoke();
+
+        expect(mock.calls[0][0].timeout).toBe(100);
+    });
+
+    test("disables the timeout when timeout is 0", async () => {
+        const mock = mockAxiosResponse({ status: 200 });
+
+        await client.request({ url: "http://localhost", timeout: 0 }).invoke();
+
+        expect(mock.calls[0][0].timeout).toBe(0);
+    });
+
     test("with header option", async () => {
         mockAxiosResponse({ status: 200 });
 

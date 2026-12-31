@@ -91,7 +91,7 @@ export interface IRequestOptions {
     readonly url: string;
     /** Data to send as the request body. */
     readonly data?: any;
-    /** The timeout (in milliseconds) when waiting for a response from the server; the default is 0 (no timeout).*/
+    /** The timeout (in milliseconds) when waiting for a response from the server; if not provided, the default is 5000 (5 seconds). Set to 0 to wait without a limit. */
     readonly timeout?: number;
     /** A set of headers for the request. */
     readonly headers?: { readonly [key: string]: string };
@@ -356,7 +356,7 @@ const axiosInvoker: IRequestInvoker = request => new Promise((resolve, reject) =
         method: request.options.method || "GET",
         headers: request.options.headers,
         data: request.options.data,
-        timeout: request.options.timeout || defaultTimeout,
+        timeout: request.options.timeout === undefined ? defaultTimeout : request.options.timeout,
         responseType: request.options.responseType,
         validateStatus: status => isExpectedStatus(request, status)
     })
