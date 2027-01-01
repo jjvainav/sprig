@@ -67,7 +67,7 @@ yarn build
 yarn test
 ```
 
-### Add or update a package from outside sprig
+### Add or update a package
 
 `yarn install` gives everyone the versions in `yarn.lock`, and stops with an error instead of changing that file. To update a package everywhere sprig uses it, name the version:
 

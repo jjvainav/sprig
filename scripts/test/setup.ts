@@ -1,7 +1,20 @@
+import { execFile, ExecFileOptions } from "child_process";
 import { copyFileSync, mkdirSync, symlinkSync } from "fs";
 import { join, resolve } from "path";
 
 export const root = resolve(__dirname, "../..");
+
+export interface IExecuteResult {
+    readonly succeeded: boolean;
+    readonly output: string;
+}
+
+export function execute(command: string, args: string[], options: ExecFileOptions) {
+    return new Promise<IExecuteResult>(done => execFile(command, args, options, (error, stdout, stderr) => done({
+        succeeded: !error,
+        output: `${stdout}${stderr}`
+    })));
+}
 
 export function addYarnOfSprig(directory: string) {
     copyFileSync(join(root, ".yarnrc.yml"), join(directory, ".yarnrc.yml"));

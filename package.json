@@ -15,7 +15,6 @@
         "packages/*"
     ],
     "scripts": {
-        "bootstrap": "yarn install",
         "build": "lerna run build --stream",
         "clean": "rimraf --glob \"packages/*/{dist,tsconfig.tsbuildinfo}\"",
         "publish": "node ./scripts/publish.js https://registry.npmjs.org/",
