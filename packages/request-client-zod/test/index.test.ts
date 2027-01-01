@@ -53,7 +53,7 @@ describe("validate", () => {
             created: zod.string().transform(value => new Date(value))
         }));
 
-        expect(result.created.getUTCFullYear()).toBe(2027);
+        expect(result.created).toEqual(new Date("2027-01-01T00:00:00.000Z"));
     });
 
     test("with a schema that has a default", async () => {
@@ -65,7 +65,7 @@ describe("validate", () => {
         expect(result.foo).toBe("foo");
     });
 
-    test("from a function that takes any schema", async () => {
+    test("with a generic function that takes any schema", async () => {
         const getData = async <TSchema extends zod.ZodTypeAny>(schema: TSchema): Promise<zod.infer<TSchema>> => {
             const response = await client.request({ method: "GET", url: "http://localhost" }).invoke();
             return validate(response, schema);

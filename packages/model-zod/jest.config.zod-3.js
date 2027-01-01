@@ -1,9 +1,9 @@
 const base = require("./jest.config.js");
 const { version } = require("../../node_modules/zod-3/package.json");
 
-// an update can move zod-3 to zod 4, and these tests would then pass without trying zod 3
-if (!version.startsWith("3.")) {
-    throw new Error(`zod-3 has to be a release of zod 3, but it is ${version}.`);
+// the lowest release that peerDependencies allows, so these tests show that it still works
+if (version !== "3.21.4") {
+    throw new Error(`zod-3 has to be 3.21.4, but it is ${version}.`);
 }
 
 module.exports = {
