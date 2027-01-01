@@ -8,16 +8,19 @@
         "type": "git",
         "url": "https://github.com/jjvainav/sprig.git"
     },
+    "engines": {
+        "node": "^22.22.2 || ^24.15.0 || ^26.0.0"
+    },
     "workspaces": [
         "packages/*"
     ],
     "scripts": {
         "bootstrap": "yarn install",
-        "build": "./node_modules/.bin/lerna run build --stream",
-        "clean": "./node_modules/.bin/lerna run clean --stream --parallel",
+        "build": "lerna run build --stream",
+        "clean": "rimraf --glob \"packages/*/{dist,tsconfig.tsbuildinfo}\"",
         "publish": "node ./scripts/publish.js https://registry.npmjs.org/",
-        "test": "./node_modules/.bin/jest --silent",
-        "test:integration": "./node_modules/.bin/jest --config ./scripts/jest.config.js"
+        "test": "jest --silent",
+        "test:integration": "jest --config ./scripts/jest.config.js"
     },
     "resolutions": {
         "@types/parse-path": "7.0.3"

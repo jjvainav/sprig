@@ -59,12 +59,40 @@ npm install @sprig/request-client
 
 ## Development
 
-You need a current release of [Node.js](https://nodejs.org) 22, 24 or 26, and [Yarn 1](https://classic.yarnpkg.com). Build before you test, because the packages load each other's build output.
+You need a current release of [Node.js](https://nodejs.org) 22, 24 or 26. You also need Yarn, from `npm install --global yarn`. In this repository, it runs the Yarn 4 that sprig comes with. Build before you test, because the packages load each other's build output.
 
 ```sh
 yarn install
 yarn build
 yarn test
+```
+
+### Add or update a package from outside sprig
+
+`yarn install` gives everyone the versions in `yarn.lock`, and stops with an error instead of changing that file. To update a package everywhere sprig uses it, name the version:
+
+```sh
+yarn up http-status-codes@2.3.0
+```
+
+To add a package to `@sprig/request-client`:
+
+```sh
+yarn workspace @sprig/request-client add url-join@4.0.1
+```
+
+Name the version, because without it you get the newest one, which can be a new major version. Yarn refuses a version that has been on npm for less than a day. A harmful one is often found by then.
+
+For an urgent fix, skip that wait for the one command:
+
+```sh
+yarn up --no-time-gate http-status-codes@2.3.0
+```
+
+After you add a package folder, or change a version in a `package.json` by hand, bring `yarn.lock` up to date:
+
+```sh
+yarn install --no-immutable
 ```
 
 ## License
