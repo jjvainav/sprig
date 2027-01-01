@@ -22,6 +22,8 @@ async function run() {
 run();
 ```
 
+Requests time out after 5 seconds by default. Set `timeout` in milliseconds, or pass `timeout: 0` to wait without a time limit.
+
 In a CommonJS script, load the client with `require`:
 
 ```js
