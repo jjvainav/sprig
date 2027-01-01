@@ -179,7 +179,7 @@ describe("model with zod validation", () => {
         expect(model.errors.foo).toBe("Foo is required.");
     });
 
-    test("keep the first message of an attribute that breaks several rules", () => {
+    test("validate an attribute that breaks several rules and keep the first message", () => {
         const model = new ItemModelWithTwoRules({ id: "1", value: "a" });
 
         model.validate();

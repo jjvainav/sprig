@@ -21,10 +21,12 @@ function getFirstErrorMessages<TAttributes extends IModelAttributes>(schema: zod
     const result = schema.safeParse(model);
 
     if (!result.success) {
-        for (const issue of result.error.issues.filter(issue => issue.path.length)) {
-            const attribute = <keyof TAttributes>issue.path[0];
-            if (!messages.has(attribute)) {
-                messages.set(attribute, issue.message);
+        for (const issue of result.error.issues) {
+            if (issue.path.length > 0) {
+                const attribute = <keyof TAttributes>issue.path[0];
+                if (!messages.has(attribute)) {
+                    messages.set(attribute, issue.message);
+                }
             }
         }
     }

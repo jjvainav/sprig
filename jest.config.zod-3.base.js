@@ -1,7 +1,7 @@
 const base = require("./jest.config.base.js");
 const { version } = require("./node_modules/zod-3/package.json");
 
-// without this, the tests would pass with the types of another zod version and say nothing
+// an update can move zod-3 to zod 4, and these tests would then pass without trying zod 3
 if (!version.startsWith("3.")) {
     throw new Error(`zod-3 has to be a release of zod 3, but it is ${version}.`);
 }
