@@ -1,5 +1,5 @@
 import { execFile, ExecFileOptions } from "child_process";
-import { copyFileSync, mkdirSync, symlinkSync } from "fs";
+import { copyFileSync, mkdirSync, symlinkSync, writeFileSync } from "fs";
 import { join, resolve } from "path";
 
 export const root = resolve(__dirname, "../..");
@@ -22,4 +22,9 @@ export function addYarnOfSprig(directory: string) {
     symlinkSync(join(root, ".yarn/releases"), join(directory, ".yarn/releases"));
     // .yarnrc.yml loads scripts/check-node.js, which reads "engines" in the project's package.json
     symlinkSync(join(root, "scripts"), join(directory, "scripts"));
+}
+
+export function writeManifest(directory: string, manifest: object) {
+    mkdirSync(directory, { recursive: true });
+    writeFileSync(join(directory, "package.json"), JSON.stringify(manifest));
 }

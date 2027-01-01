@@ -1897,9 +1897,9 @@ __metadata:
   dependencies:
     "@sprig/request-client": "npm:0.2.23"
     "@types/eventsource": "npm:1.1.11"
-    axios: "npm:1.23.0"
-    eventsource: "npm:2.0.2"
-    http-status-codes: "npm:2.2.0"
+    axios: "npm:^1.23.0"
+    eventsource: "npm:^2.0.2"
+    http-status-codes: "npm:^2.2.0"
   languageName: unknown
   linkType: soft
 
@@ -1942,8 +1942,8 @@ __metadata:
   resolution: "@sprig/request-client@workspace:packages/request-client"
   dependencies:
     "@types/eventsource": "npm:1.1.11"
-    axios: "npm:1.23.0"
-    eventsource: "npm:2.0.2"
+    axios: "npm:^1.23.0"
+    eventsource: "npm:^2.0.2"
     http-status-codes: "npm:2.2.0"
   languageName: unknown
   linkType: soft
@@ -1966,9 +1966,9 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@sprig/unique-id@workspace:packages/unique-id"
   dependencies:
-    base-x: "npm:4.0.1"
+    base-x: "npm:^4.0.1"
     jest-environment-jsdom: "npm:29.5.0"
-    uuid: "npm:11.1.1"
+    uuid: "npm:^11.1.1"
   languageName: unknown
   linkType: soft
 
@@ -2414,7 +2414,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"axios@npm:1.23.0":
+"axios@npm:^1.23.0":
   version: 1.23.0
   resolution: "axios@npm:1.23.0"
   dependencies:
@@ -2522,7 +2522,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"base-x@npm:4.0.1":
+"base-x@npm:^4.0.1":
   version: 4.0.1
   resolution: "base-x@npm:4.0.1"
   checksum: 10c0/26a5a24105b27d94f21fa0640d5345620d758ab5d9269cf11828c502094d4f2fc5e84f3bfee63e9af29e83e0d3c97129264f1ac9653620b9bdab3f81d6aca881
@@ -3523,7 +3523,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"eventsource@npm:2.0.2":
+"eventsource@npm:^2.0.2":
   version: 2.0.2
   resolution: "eventsource@npm:2.0.2"
   checksum: 10c0/0b8c70b35e45dd20f22ff64b001be9d530e33b92ca8bdbac9e004d0be00d957ab02ef33c917315f59bf2f20b178c56af85c52029bc8e6cc2d61c31d87d943573
@@ -4150,7 +4150,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"http-status-codes@npm:2.2.0":
+"http-status-codes@npm:2.2.0, http-status-codes@npm:^2.2.0":
   version: 2.2.0
   resolution: "http-status-codes@npm:2.2.0"
   checksum: 10c0/774b45a13af9920c915f91878c74056886fee0e4342771c0db68015475e990552b968db999a6f5bbb87db8acddd65f1f28a13a3bb45f9998e9b11c47e119b5b4
@@ -7365,7 +7365,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"uuid@npm:11.1.1":
+"uuid@npm:^11.1.1":
   version: 11.1.1
   resolution: "uuid@npm:11.1.1"
   bin:
