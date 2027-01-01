@@ -1,5 +1,6 @@
 import { IModel, IModelValidation, Model, ModelMap } from "@sprig/model";
 import * as zod from "zod";
+import * as zod3 from "zod/v3";
 import { createValidation } from "../src";
 
 interface ITestAttributes {
@@ -47,6 +48,15 @@ class ItemModel extends Model<IItemAttributes> implements IItemModel {
         return createValidation(zod.object({
             id: zod.string(),
             value: zod.string().nonempty("Value is required.")
+        }));
+    }
+}
+
+class Zod3ItemModel extends ItemModel {
+    protected getValidation(): IModelValidation<IItemAttributes, this> {
+        return createValidation(zod3.object({
+            id: zod3.string(),
+            value: zod3.string().nonempty("Value is required.")
         }));
     }
 }
@@ -168,6 +178,36 @@ describe("model with zod validation", () => {
         expect(result).toBe(false);
         expect(model.hasError()).toBe(true);
         expect(model.errors.foo).toBe("Foo is required.");
+    });
+
+    test("validate an attribute that breaks several rules and keep the first message", () => {
+        class CodeModel extends ItemModel {
+            protected getValidation(): IModelValidation<IItemAttributes, this> {
+                return createValidation(zod.object({
+                    id: zod.string(),
+                    value: zod.string().min(3, "Value is too short.").regex(/^[0-9]+$/, "Value must be a number.")
+                }));
+            }
+        }
+
+        const model = new CodeModel({ id: "1", value: "a" });
+
+        model.validate();
+        expect(model.errors.value).toBe("Value is too short.");
+
+        model.validate("value");
+        expect(model.errors.value).toBe("Value is too short.");
+    });
+
+    test("validate with a zod 3 schema", () => {
+        const model = new Zod3ItemModel({ id: "1", value: "" });
+
+        expect(model.validate()).toBe(false);
+        expect(model.errors.value).toBe("Value is required.");
+
+        model.value = "value";
+
+        expect(model.validate("value")).toBe(true);
     });
 
     test("validate with invalid child data", () => {

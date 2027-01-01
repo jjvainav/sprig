@@ -5,7 +5,7 @@ Validates the responses of [@sprig/request-client](https://github.com/jjvainav/s
 ## Install
 
 ```sh
-npm install @sprig/request-client @sprig/request-client-yup
+npm install @sprig/request-client @sprig/request-client-yup yup
 ```
 
 ## Usage

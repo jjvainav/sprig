@@ -32,10 +32,10 @@
         "test": "jest"
     },
     "dependencies": {
-        "@sprig/request-client": "0.2.23",
-        "zod": "3.21.4"
+        "@sprig/request-client": "0.2.23"
     },
     "devDependencies": {
-        "@sprig/request-client-mock": "0.2.23"
+        "@sprig/request-client-mock": "0.2.23",
+        "zod": "4.6.7"
     }
 }

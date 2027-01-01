@@ -28,7 +28,9 @@
         "test": "jest"
     },
     "dependencies": {
-        "@sprig/model": "0.2.23",
-        "zod": "3.21.4"
+        "@sprig/model": "0.2.23"
+    },
+    "devDependencies": {
+        "zod": "4.6.7"
     }
 }

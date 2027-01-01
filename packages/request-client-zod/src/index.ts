@@ -1,17 +1,14 @@
-import * as zod from "zod";
 import { IResponse, RequestError, RequestErrorCode } from "@sprig/request-client";
 
-type ParseSuccess<T> = { success: true, data: T };
-type ParseError = { success: false, error: zod.ZodError };
-
-function isSuccess<T>(result: ParseSuccess<T> | ParseError): result is ParseSuccess<T> {
-    return result.success;
+/** The part of a zod schema that this package uses, so a schema from any zod release is accepted. */
+export interface IZodSchema<T> {
+    safeParse(data: unknown): { success: true, data: T } | { success: false, error: { message: string } };
 }
 
 /** Response handler that accepts a schema to extract and validate response data. */
-export function validate<T>(response: IResponse, schema: zod.ZodSchema<T>): T {
+export function validate<T>(response: IResponse, schema: IZodSchema<T>): T {
     const result = schema.safeParse(response.data);
-    if (isSuccess(result)) {
+    if (result.success) {
         return result.data;
     }
 
