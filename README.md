@@ -69,24 +69,41 @@ yarn test
 
 ### Add or update a package
 
-`yarn install` gives everyone the versions in `yarn.lock`, and stops with an error instead of changing that file. To update a package everywhere sprig uses it, name the version:
+Where a package goes, and how its version is written, depends on who needs it:
+
+| A package from outside sprig | Where it goes | Its version |
+| --- | --- | --- |
+| An app gets it with sprig, such as axios | `dependencies` | A range, such as `^1.23.0`, so the app can take a fix without a release of sprig |
+| An app and sprig use it together, such as zod | `peerDependencies`, and `devDependencies` too | A range with the major versions the tests cover, and an exact version to build and test with |
+| Only the build and the tests use it, such as Jest | `devDependencies` | An exact version |
+
+sprig's own packages name each other's exact version, because they are released together.
+
+`yarn constraints` names each `package.json` that doesn't follow this.
+
+`yarn install` gives everyone the versions in `yarn.lock`, and stops with an error instead of changing that file. To update a package everywhere sprig uses it, name the version as the table asks for:
 
 ```sh
-yarn up http-status-codes@2.3.0
+yarn up 'eventsource@^2.0.3'
+yarn up typescript@5.9.3
 ```
+
+That writes the same version everywhere. For a package in two rows of the table, such as `http-status-codes`, put the exact version back by hand where `yarn constraints` asks for it.
 
 To add a package to `@sprig/request-client`:
 
 ```sh
-yarn workspace @sprig/request-client add url-join@4.0.1
+yarn workspace @sprig/request-client add 'url-join@^4.0.1'
 ```
+
+Add `--dev` for a package that only the build and the tests use. For one that an app and sprig use together, run it once with `--peer` and once with `--dev`.
 
 Name the version, because without it you get the newest one, which can be a new major version. Yarn refuses a version that has been on npm for less than a day. A harmful one is often found by then.
 
 For an urgent fix, skip that wait for the one command:
 
 ```sh
-yarn up --no-time-gate http-status-codes@2.3.0
+yarn up --no-time-gate 'eventsource@^2.0.3'
 ```
 
 After you add a package folder, or change a version in a `package.json` by hand, bring `yarn.lock` up to date:

@@ -7,15 +7,12 @@ updates:
     # Turns off version updates only. Security updates still come.
     open-pull-requests-limit: 0
     groups:
-      build-and-test-tools:
+      security-fixes:
         applies-to: security-updates
         patterns: ["*"]
-        # Every package from outside sprig in the dependencies of a package.json under packages/.
-        # Each gets a pull request of its own, because that file is published with its exact version,
-        # so updating it needs a release.
+        # What an app and sprig use together, in the peerDependencies of a package.json under packages/.
+        # Each gets a pull request of its own, because Dependabot can offer a major version that sprig
+        # doesn't support yet, and in a group that holds up the other fixes.
         exclude-patterns:
-          - axios
-          - base-x
-          - eventsource
-          - http-status-codes
-          - uuid
+          - yup
+          - zod
