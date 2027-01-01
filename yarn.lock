@@ -1844,7 +1844,10 @@ __metadata:
   resolution: "@sprig/model-zod@workspace:packages/model-zod"
   dependencies:
     "@sprig/model": "npm:0.2.23"
-    zod: "npm:3.21.4"
+    zod: "npm:4.6.7"
+    zod-3: "npm:zod@3.21.4"
+  peerDependencies:
+    zod: ^3.21.4 || ^4.0.0
   languageName: unknown
   linkType: soft
 
@@ -1915,7 +1918,9 @@ __metadata:
   dependencies:
     "@sprig/request-client": "npm:0.2.23"
     "@sprig/request-client-mock": "npm:0.2.23"
-    yup: "npm:1.2.0"
+    yup: "npm:1.7.1"
+  peerDependencies:
+    yup: ^1.2.0
   languageName: unknown
   linkType: soft
 
@@ -1925,7 +1930,10 @@ __metadata:
   dependencies:
     "@sprig/request-client": "npm:0.2.23"
     "@sprig/request-client-mock": "npm:0.2.23"
-    zod: "npm:3.21.4"
+    zod: "npm:4.6.7"
+    zod-3: "npm:zod@3.21.4"
+  peerDependencies:
+    zod: ^3.21.4 || ^4.0.0
   languageName: unknown
   linkType: soft
 
@@ -7696,21 +7704,28 @@ __metadata:
   languageName: node
   linkType: hard
 
-"yup@npm:1.2.0":
-  version: 1.2.0
-  resolution: "yup@npm:1.2.0"
+"yup@npm:1.7.1":
+  version: 1.7.1
+  resolution: "yup@npm:1.7.1"
   dependencies:
     property-expr: "npm:^2.0.5"
     tiny-case: "npm:^1.0.3"
     toposort: "npm:^2.0.2"
     type-fest: "npm:^2.19.0"
-  checksum: 10c0/fa9f5491ab87e35a9c9cd5296992586850b9524853d52444dfe794a375df880a01b35c5c0364be457a9952f230ea9dd2a6f28d084c29b90abab9fdd84ee6f4c1
+  checksum: 10c0/76b8c7fc2ba467a346935d027a25c067f9653bb0413cd60fbe0518e3d62637a56dbfca49979c4bab1a93d8e9a50843ca73d90bdc271e2f5bce1effa7734e5f28
   languageName: node
   linkType: hard
 
-"zod@npm:3.21.4":
+"zod-3@npm:zod@3.21.4":
   version: 3.21.4
   resolution: "zod@npm:3.21.4"
   checksum: 10c0/161e8cf7aea38a99244d65da4a9477d9d966f6a533e503feaa20ff7968a9691065c38c6f1eab5cbbdc8374142fff4a05c9cacb8479803ab50ab6a6ca80e5d624
+  languageName: node
+  linkType: hard
+
+"zod@npm:4.6.7":
+  version: 4.6.7
+  resolution: "zod@npm:4.6.7"
+  checksum: 10c0/4ce2eb14034317b7254e347ca37b5ad591cf8333147030cf05b9b5d31692d45073f7f2747aa50cf8c6b29012194d2b22978cecc89969cf34a0d18e89d0ee7d7b
   languageName: node
   linkType: hard

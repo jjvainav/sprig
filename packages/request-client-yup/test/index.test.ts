@@ -11,7 +11,7 @@ interface IFoo {
     }
 }
 
-const fooSchema = yup.object<IFoo>({
+const fooSchema = yup.object({
     foo: yup.string().required(),
     foobar: yup.object({
         bar: yup.string().required()
@@ -33,18 +33,32 @@ describe("validate", () => {
             }
         });
 
-        // result should be a typed IFoo object
-        const result = await client.request({
+        const result: IFoo = await client.request({
             method: "GET",
             url: "http://localhost"
         })
         .invoke()
-        .then(response => validate(response, fooSchema))
-        .then(result => <IFoo>result);
+        .then(response => validate(response, fooSchema));
 
         expect(result.foo).toBe("foo");
         expect(result.foobar.bar).toBe("bar");
     });    
+
+    test("with an option that reports every error", async () => {
+        mockResponse({ status: 200, data: {} });
+
+        const response = await client.request({ method: "GET", url: "http://localhost" }).invoke();
+
+        try {
+            await validate(response, fooSchema, { abortEarly: false });
+            fail();
+        }
+        catch(err: any) {
+            expect(err.code).toBe(RequestErrorCode.invalidResponse);
+            expect(err.message).toContain("foo is a required field");
+            expect(err.message).toContain("foobar.bar is a required field");
+        }
+    });
 
     test("with invalid response data that fails", async () => {
         mockResponse({ 

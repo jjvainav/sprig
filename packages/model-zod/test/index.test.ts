@@ -51,6 +51,15 @@ class ItemModel extends Model<IItemAttributes> implements IItemModel {
     }
 }
 
+class ItemModelWithTwoRules extends ItemModel {
+    protected getValidation(): IModelValidation<IItemAttributes, this> {
+        return createValidation(zod.object({
+            id: zod.string(),
+            value: zod.string().min(3, "Value is too short.").regex(/^[0-9]+$/, "Value must be a number.")
+        }));
+    }
+}
+
 class TestModel extends Model<ITestAttributes> implements ITestModel {
     foo: string = "";
     bar: string = "";
@@ -168,6 +177,16 @@ describe("model with zod validation", () => {
         expect(result).toBe(false);
         expect(model.hasError()).toBe(true);
         expect(model.errors.foo).toBe("Foo is required.");
+    });
+
+    test("validate an attribute that breaks several rules and keep the first message", () => {
+        const model = new ItemModelWithTwoRules({ id: "1", value: "a" });
+
+        model.validate();
+        expect(model.errors.value).toBe("Value is too short.");
+
+        model.validate("value");
+        expect(model.errors.value).toBe("Value is too short.");
     });
 
     test("validate with invalid child data", () => {

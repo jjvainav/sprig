@@ -19,5 +19,3 @@ updates:
           - eventsource
           - http-status-codes
           - uuid
-          - yup
-          - zod

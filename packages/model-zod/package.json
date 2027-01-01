@@ -24,10 +24,17 @@
     },
     "scripts": {
         "build": "run -T tsc -b .",
-        "test": "run -T jest"
+        "test": "run -T jest",
+        "test:zod-3": "run -T jest --config jest.config.zod-3.js"
     },
     "dependencies": {
-        "@sprig/model": "0.2.23",
-        "zod": "3.21.4"
+        "@sprig/model": "0.2.23"
+    },
+    "peerDependencies": {
+        "zod": "^3.21.4 || ^4.0.0"
+    },
+    "devDependencies": {
+        "zod": "4.6.7",
+        "zod-3": "npm:zod@3.21.4"
     }
 }
