@@ -34,6 +34,9 @@
     "dependencies": {
         "@sprig/request-client": "0.2.23"
     },
+    "peerDependencies": {
+        "yup": "^1.2.0"
+    },
     "devDependencies": {
         "@sprig/request-client-mock": "0.2.23",
         "yup": "1.7.1"

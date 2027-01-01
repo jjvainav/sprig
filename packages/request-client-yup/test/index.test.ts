@@ -49,11 +49,15 @@ describe("validate", () => {
 
         const response = await client.request({ method: "GET", url: "http://localhost" }).invoke();
 
-        const error = await validate(response, fooSchema, { abortEarly: false }).catch(err => err);
-
-        expect(error.code).toBe(RequestErrorCode.invalidResponse);
-        expect(error.message).toContain("foo is a required field");
-        expect(error.message).toContain("foobar.bar is a required field");
+        try {
+            await validate(response, fooSchema, { abortEarly: false });
+            fail();
+        }
+        catch(err: any) {
+            expect(err.code).toBe(RequestErrorCode.invalidResponse);
+            expect(err.message).toContain("foo is a required field");
+            expect(err.message).toContain("foobar.bar is a required field");
+        }
     });
 
     test("with invalid response data that fails", async () => {
