@@ -27,9 +27,8 @@
         "access": "public"
     },
     "scripts": {
-        "build": "tsc",
-        "clean": "rimraf ./dist && rimraf tsconfig.tsbuildinfo",
-        "test": "jest"
+        "build": "run -T tsc",
+        "test": "run -T jest"
     },
     "dependencies": {
         "@sprig/request-client": "0.2.23"

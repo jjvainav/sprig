@@ -24,7 +24,6 @@
         "access": "public"
     },
     "scripts": {
-        "build": "tsc",
-        "clean": "rimraf ./dist && rimraf tsconfig.tsbuildinfo"
+        "build": "run -T tsc"
     }
 }

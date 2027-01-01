@@ -23,10 +23,9 @@
         "access": "public"
     },
     "scripts": {
-        "build": "tsc -b .",
-        "clean": "rimraf ./dist && rimraf tsconfig.tsbuildinfo",
-        "test": "jest",
-        "test:zod-3": "jest --config jest.config.zod-3.js"
+        "build": "run -T tsc -b .",
+        "test": "run -T jest",
+        "test:zod-3": "run -T jest --config jest.config.zod-3.js"
     },
     "dependencies": {
         "@sprig/model": "0.2.23"

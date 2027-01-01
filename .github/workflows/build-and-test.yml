@@ -24,14 +24,7 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node }}
-      # Yarn 1 --frozen-lockfile misses changes to the package.json files under packages/
       - run: yarn install
-      - name: Check that yarn.lock is up to date
-        run: |
-          if ! git diff --exit-code yarn.lock; then
-            echo "::error::yarn.lock doesn't match the package.json files. Run 'yarn install' and commit yarn.lock."
-            exit 1
-          fi
       - run: yarn build
       - run: yarn test
       - run: yarn test:integration
