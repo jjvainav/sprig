@@ -16,6 +16,14 @@ export function execute(command: string, args: string[], options: ExecFileOption
     })));
 }
 
+export async function run(command: string, args: string[], options: ExecFileOptions) {
+    const { succeeded, output } = await execute(command, args, options);
+
+    if (!succeeded) {
+        throw new Error(output);
+    }
+}
+
 export function addYarnOfSprig(directory: string) {
     copyFileSync(join(root, ".yarnrc.yml"), join(directory, ".yarnrc.yml"));
     mkdirSync(join(directory, ".yarn"));
@@ -27,4 +35,8 @@ export function addYarnOfSprig(directory: string) {
 export function writeManifest(directory: string, manifest: object) {
     mkdirSync(directory, { recursive: true });
     writeFileSync(join(directory, "package.json"), JSON.stringify(manifest));
+}
+
+export function writeRootManifest(directory: string) {
+    writeManifest(directory, { name: "root", private: true, workspaces: ["packages/*"], engines: { node: process.version } });
 }

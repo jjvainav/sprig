@@ -5,7 +5,7 @@ const caretRanges = /^\^\d+\.\d+\.\d+( \|\| \^\d+\.\d+\.\d+)*$/;
 
 function getProblem(Yarn, { workspace, ident, range, type }) {
     if (type === "devDependencies" || Yarn.workspace({ ident })) {
-        return exactVersion.test(range) ? "" : `needs an exact version in ${type}, such as 1.2.3, and has "${range}"`;
+        return !exactVersion.test(range) ? `needs an exact version in ${type}, such as 1.2.3, and has "${range}"` : undefined;
     }
 
     if (!caretRanges.test(range)) {
@@ -16,7 +16,7 @@ function getProblem(Yarn, { workspace, ident, range, type }) {
         return "is in peerDependencies, and needs an exact version in devDependencies too";
     }
 
-    return "";
+    return undefined;
 }
 
 module.exports = {

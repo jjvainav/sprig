@@ -1,7 +1,7 @@
 import { copyFileSync, mkdtempSync, rmSync } from "fs";
 import { tmpdir } from "os";
 import { join } from "path";
-import { addYarnOfSprig, execute, root, writeManifest } from "./setup";
+import { addYarnOfSprig, execute, root, run, writeManifest, writeRootManifest } from "./setup";
 
 jest.setTimeout(30000);
 
@@ -12,7 +12,7 @@ describe("check of the versions in each package.json", () => {
         directory = mkdtempSync(join(tmpdir(), "sprig-constraints-"));
         addYarnOfSprig(directory);
         copyFileSync(join(root, "yarn.config.cjs"), join(directory, "yarn.config.cjs"));
-        writeManifest(directory, { name: "root", private: true, workspaces: ["packages/*"], engines: { node: process.version } });
+        writeRootManifest(directory);
         writeManifest(join(directory, "packages/store"), { name: "@sprig/store", version: "0.2.23" });
     });
 
@@ -20,7 +20,7 @@ describe("check of the versions in each package.json", () => {
 
     async function check(fields: object) {
         writeManifest(join(directory, "packages/model"), { name: "@sprig/model", version: "0.2.23", ...fields });
-        await execute("yarn", ["install", "--no-immutable", "--mode=update-lockfile"], { cwd: directory });
+        await run("yarn", ["install", "--no-immutable", "--mode=update-lockfile"], { cwd: directory });
 
         return execute("yarn", ["constraints"], { cwd: directory });
     }

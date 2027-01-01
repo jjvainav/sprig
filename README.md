@@ -77,6 +77,8 @@ Where a package goes, and how its version is written, depends on who needs it:
 | An app and sprig use it together, such as zod | `peerDependencies`, and `devDependencies` too | A range with the major versions the tests cover, and an exact version to build and test with |
 | Only the build and the tests use it, such as Jest | `devDependencies` | An exact version |
 
+sprig's own packages name each other's exact version, because they are released together.
+
 `yarn constraints` names each `package.json` that doesn't follow this.
 
 `yarn install` gives everyone the versions in `yarn.lock`, and stops with an error instead of changing that file. To update a package everywhere sprig uses it, name the version as the table asks for:
@@ -85,6 +87,8 @@ Where a package goes, and how its version is written, depends on who needs it:
 yarn up 'eventsource@^2.0.3'
 yarn up typescript@5.9.3
 ```
+
+That writes the same version everywhere. For a package in two rows of the table, such as `http-status-codes`, put the exact version back by hand where `yarn constraints` asks for it.
 
 To add a package to `@sprig/request-client`:
 

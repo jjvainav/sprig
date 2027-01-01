@@ -1,7 +1,7 @@
-import { mkdtempSync, rmSync, writeFileSync } from "fs";
+import { mkdtempSync, rmSync } from "fs";
 import { tmpdir } from "os";
 import { join } from "path";
-import { addYarnOfSprig, execute } from "./setup";
+import { addYarnOfSprig, execute, writeManifest } from "./setup";
 
 jest.setTimeout(30000);
 
@@ -16,7 +16,7 @@ describe("check of the Node.js version", () => {
     afterEach(() => rmSync(directory, { recursive: true, force: true }));
 
     function install(node: string) {
-        writeFileSync(join(directory, "package.json"), JSON.stringify({ name: "test", private: true, engines: { node } }));
+        writeManifest(directory, { name: "test", private: true, engines: { node } });
 
         return execute("yarn", ["install", "--no-immutable"], { cwd: directory });
     }

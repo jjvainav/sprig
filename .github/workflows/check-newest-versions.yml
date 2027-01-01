@@ -34,7 +34,7 @@ jobs:
   report:
     name: Report the failure
     needs: build-and-test
-    # A job that runs out of time doesn't count as a failure
+    # failure() leaves out a job that runs out of time, and that has to be reported too
     if: ${{ !cancelled() && needs.build-and-test.result != 'success' && github.ref == 'refs/heads/master' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -65,6 +65,8 @@ jobs:
           yarn test
           yarn test:integration
           \`\`\`
+
+          The first command changes files in the clone. To undo that, run \`git restore packages yarn.lock\`.
 
           It is done when the check passes again. Start it by hand under "Actions" to see that.
           BODY

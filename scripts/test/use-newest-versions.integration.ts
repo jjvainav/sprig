@@ -1,7 +1,7 @@
 import { mkdtempSync, readFileSync, rmSync } from "fs";
 import { tmpdir } from "os";
 import { join } from "path";
-import { addYarnOfSprig, execute, root, writeManifest } from "./setup";
+import { addYarnOfSprig, root, run, writeManifest, writeRootManifest } from "./setup";
 
 jest.setTimeout(30000);
 
@@ -11,17 +11,13 @@ describe("use of the newest versions", () => {
     beforeEach(() => {
         directory = mkdtempSync(join(tmpdir(), "sprig-newest-versions-"));
         addYarnOfSprig(directory);
-        writeManifest(directory, { name: "root", private: true, workspaces: ["packages/*"], engines: { node: process.version } });
+        writeRootManifest(directory);
     });
 
     afterEach(() => rmSync(directory, { recursive: true, force: true }));
 
-    async function run(command: string, ...args: string[]) {
-        const { succeeded, output } = await execute(command, args, { cwd: directory });
-
-        if (!succeeded) {
-            throw new Error(output);
-        }
+    function useNewestVersions() {
+        return run("node", [join(root, "scripts/use-newest-versions.js")], { cwd: directory });
     }
 
     function getLockedVersions(name: string) {
@@ -32,10 +28,10 @@ describe("use of the newest versions", () => {
 
     test("when a dependency has a newer version in its range", async () => {
         writeManifest(join(directory, "packages/unique-id"), { name: "@sprig/unique-id", dependencies: { uuid: "^11.0.0" } });
-        await run("yarn", "set", "resolution", "uuid@npm:^11.0.0", "npm:11.0.0");
+        await run("yarn", ["set", "resolution", "uuid@npm:^11.0.0", "npm:11.0.0"], { cwd: directory });
         expect(getLockedVersions("uuid")).toEqual(["11.0.0"]);
 
-        await run("node", join(root, "scripts/use-newest-versions.js"));
+        await useNewestVersions();
 
         expect(getLockedVersions("uuid")).toEqual([expect.stringMatching(/^11\.[1-9]/)]);
     });
@@ -46,10 +42,10 @@ describe("use of the newest versions", () => {
             peerDependencies: { zod: "^3.21.4 || ^4.0.0" },
             devDependencies: { zod: "3.21.4" }
         });
-        await run("yarn", "install", "--no-immutable");
+        await run("yarn", ["install", "--no-immutable"], { cwd: directory });
         expect(getLockedVersions("zod")).toEqual(["3.21.4"]);
 
-        await run("node", join(root, "scripts/use-newest-versions.js"));
+        await useNewestVersions();
 
         expect(getLockedVersions("zod")).toEqual([expect.stringMatching(/^4\./)]);
     });
@@ -57,7 +53,7 @@ describe("use of the newest versions", () => {
     test("when an exact version has a newer one", async () => {
         writeManifest(join(directory, "packages/store"), { name: "@sprig/store", devDependencies: { uuid: "11.0.0" } });
 
-        await run("node", join(root, "scripts/use-newest-versions.js"));
+        await useNewestVersions();
 
         expect(getLockedVersions("uuid")).toEqual(["11.0.0"]);
     });
