@@ -5,7 +5,7 @@ export interface IYupSchema<T> {
     validate(value: unknown, options?: IYupValidateOptions): Promise<T>;
 }
 
-/** Written out here because the type in yup belongs to one release. */
+/** The options of yup's validate, written out so that this package doesn't depend on a yup release. */
 export interface IYupValidateOptions {
     abortEarly?: boolean;
     context?: object;

@@ -26,9 +26,11 @@ function getFirstErrorMessages<TAttributes extends IModelAttributes>(schema: IZo
 
     if (!result.success) {
         for (const { message, path } of result.error.issues) {
-            const attribute = <keyof TAttributes>path[0];
-            if (path.length && !messages.has(attribute)) {
-                messages.set(attribute, message);
+            if (path.length) {
+                const attribute = <keyof TAttributes>path[0];
+                if (!messages.has(attribute)) {
+                    messages.set(attribute, message);
+                }
             }
         }
     }
