@@ -1756,11 +1756,11 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@sprig/async-queue@npm:0.2.23, @sprig/async-queue@workspace:packages/async-queue":
+"@sprig/async-queue@npm:0.3.0, @sprig/async-queue@workspace:packages/async-queue":
   version: 0.0.0-use.local
   resolution: "@sprig/async-queue@workspace:packages/async-queue"
   dependencies:
-    "@sprig/event-emitter": "npm:0.2.23"
+    "@sprig/event-emitter": "npm:0.3.0"
   languageName: unknown
   linkType: soft
 
@@ -1768,35 +1768,35 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@sprig/edit-controller@workspace:packages/edit-controller"
   dependencies:
-    "@sprig/async-queue": "npm:0.2.23"
-    "@sprig/edit-history": "npm:0.2.23"
-    "@sprig/edit-operation": "npm:0.2.23"
-    "@sprig/edit-queue": "npm:0.2.23"
+    "@sprig/async-queue": "npm:0.3.0"
+    "@sprig/edit-history": "npm:0.3.0"
+    "@sprig/edit-operation": "npm:0.3.0"
+    "@sprig/edit-queue": "npm:0.3.0"
   languageName: unknown
   linkType: soft
 
-"@sprig/edit-history@npm:0.2.23, @sprig/edit-history@workspace:packages/edit-history":
+"@sprig/edit-history@npm:0.3.0, @sprig/edit-history@workspace:packages/edit-history":
   version: 0.0.0-use.local
   resolution: "@sprig/edit-history@workspace:packages/edit-history"
   dependencies:
-    "@sprig/edit-operation": "npm:0.2.23"
-    "@sprig/edit-queue": "npm:0.2.23"
-    "@sprig/event-emitter": "npm:0.2.23"
+    "@sprig/edit-operation": "npm:0.3.0"
+    "@sprig/edit-queue": "npm:0.3.0"
+    "@sprig/event-emitter": "npm:0.3.0"
   languageName: unknown
   linkType: soft
 
-"@sprig/edit-operation@npm:0.2.23, @sprig/edit-operation@workspace:packages/edit-operation":
+"@sprig/edit-operation@npm:0.3.0, @sprig/edit-operation@workspace:packages/edit-operation":
   version: 0.0.0-use.local
   resolution: "@sprig/edit-operation@workspace:packages/edit-operation"
   languageName: unknown
   linkType: soft
 
-"@sprig/edit-queue@npm:0.2.23, @sprig/edit-queue@workspace:packages/edit-queue":
+"@sprig/edit-queue@npm:0.3.0, @sprig/edit-queue@workspace:packages/edit-queue":
   version: 0.0.0-use.local
   resolution: "@sprig/edit-queue@workspace:packages/edit-queue"
   dependencies:
-    "@sprig/async-queue": "npm:0.2.23"
-    "@sprig/edit-operation": "npm:0.2.23"
+    "@sprig/async-queue": "npm:0.3.0"
+    "@sprig/edit-operation": "npm:0.3.0"
   languageName: unknown
   linkType: soft
 
@@ -1804,9 +1804,9 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@sprig/edit-store@workspace:packages/edit-store"
   dependencies:
-    "@sprig/edit-operation": "npm:0.2.23"
-    "@sprig/immutable-collection": "npm:0.2.23"
-    "@sprig/store": "npm:0.2.23"
+    "@sprig/edit-operation": "npm:0.3.0"
+    "@sprig/immutable-collection": "npm:0.3.0"
+    "@sprig/store": "npm:0.3.0"
   languageName: unknown
   linkType: soft
 
@@ -1814,28 +1814,28 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@sprig/event-emitter-dom@workspace:packages/event-emitter-dom"
   dependencies:
-    "@sprig/event-emitter": "npm:0.2.23"
+    "@sprig/event-emitter": "npm:0.3.0"
     jest-environment-jsdom: "npm:29.5.0"
   languageName: unknown
   linkType: soft
 
-"@sprig/event-emitter@npm:0.2.23, @sprig/event-emitter@workspace:packages/event-emitter":
+"@sprig/event-emitter@npm:0.3.0, @sprig/event-emitter@workspace:packages/event-emitter":
   version: 0.0.0-use.local
   resolution: "@sprig/event-emitter@workspace:packages/event-emitter"
   languageName: unknown
   linkType: soft
 
-"@sprig/immutable-array@npm:0.2.23, @sprig/immutable-array@workspace:packages/immutable-array":
+"@sprig/immutable-array@npm:0.3.0, @sprig/immutable-array@workspace:packages/immutable-array":
   version: 0.0.0-use.local
   resolution: "@sprig/immutable-array@workspace:packages/immutable-array"
   languageName: unknown
   linkType: soft
 
-"@sprig/immutable-collection@npm:0.2.23, @sprig/immutable-collection@workspace:packages/immutable-collection":
+"@sprig/immutable-collection@npm:0.3.0, @sprig/immutable-collection@workspace:packages/immutable-collection":
   version: 0.0.0-use.local
   resolution: "@sprig/immutable-collection@workspace:packages/immutable-collection"
   dependencies:
-    "@sprig/immutable-array": "npm:0.2.23"
+    "@sprig/immutable-array": "npm:0.3.0"
   languageName: unknown
   linkType: soft
 
@@ -1843,7 +1843,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@sprig/model-zod@workspace:packages/model-zod"
   dependencies:
-    "@sprig/model": "npm:0.2.23"
+    "@sprig/model": "npm:0.3.0"
     zod: "npm:4.6.7"
     zod-3: "npm:zod@3.21.4"
   peerDependencies:
@@ -1851,7 +1851,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@sprig/model@npm:0.2.23, @sprig/model@workspace:packages/model":
+"@sprig/model@npm:0.3.0, @sprig/model@workspace:packages/model":
   version: 0.0.0-use.local
   resolution: "@sprig/model@workspace:packages/model"
   languageName: unknown
@@ -1867,9 +1867,9 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@sprig/request-client-circuit-breaker@workspace:packages/request-client-circuit-breaker"
   dependencies:
-    "@sprig/request-client": "npm:0.2.23"
-    "@sprig/request-client-mock": "npm:0.2.23"
-    "@sprig/request-client-retry": "npm:0.2.23"
+    "@sprig/request-client": "npm:0.3.0"
+    "@sprig/request-client-mock": "npm:0.3.0"
+    "@sprig/request-client-retry": "npm:0.3.0"
   languageName: unknown
   linkType: soft
 
@@ -1877,7 +1877,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@sprig/request-client-class@workspace:packages/request-client-class"
   dependencies:
-    "@sprig/request-client": "npm:0.2.23"
+    "@sprig/request-client": "npm:0.3.0"
   languageName: unknown
   linkType: soft
 
@@ -1885,17 +1885,17 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@sprig/request-client-events@workspace:packages/request-client-events"
   dependencies:
-    "@sprig/event-emitter": "npm:0.2.23"
-    "@sprig/request-client": "npm:0.2.23"
-    "@sprig/request-client-mock": "npm:0.2.23"
+    "@sprig/event-emitter": "npm:0.3.0"
+    "@sprig/request-client": "npm:0.3.0"
+    "@sprig/request-client-mock": "npm:0.3.0"
   languageName: unknown
   linkType: soft
 
-"@sprig/request-client-mock@npm:0.2.23, @sprig/request-client-mock@workspace:packages/request-client-mock":
+"@sprig/request-client-mock@npm:0.3.0, @sprig/request-client-mock@workspace:packages/request-client-mock":
   version: 0.0.0-use.local
   resolution: "@sprig/request-client-mock@workspace:packages/request-client-mock"
   dependencies:
-    "@sprig/request-client": "npm:0.2.23"
+    "@sprig/request-client": "npm:0.3.0"
     "@types/eventsource": "npm:1.1.11"
     axios: "npm:^1.23.0"
     eventsource: "npm:^2.0.2"
@@ -1903,12 +1903,12 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@sprig/request-client-retry@npm:0.2.23, @sprig/request-client-retry@workspace:packages/request-client-retry":
+"@sprig/request-client-retry@npm:0.3.0, @sprig/request-client-retry@workspace:packages/request-client-retry":
   version: 0.0.0-use.local
   resolution: "@sprig/request-client-retry@workspace:packages/request-client-retry"
   dependencies:
-    "@sprig/request-client": "npm:0.2.23"
-    "@sprig/request-client-mock": "npm:0.2.23"
+    "@sprig/request-client": "npm:0.3.0"
+    "@sprig/request-client-mock": "npm:0.3.0"
   languageName: unknown
   linkType: soft
 
@@ -1916,8 +1916,8 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@sprig/request-client-yup@workspace:packages/request-client-yup"
   dependencies:
-    "@sprig/request-client": "npm:0.2.23"
-    "@sprig/request-client-mock": "npm:0.2.23"
+    "@sprig/request-client": "npm:0.3.0"
+    "@sprig/request-client-mock": "npm:0.3.0"
     yup: "npm:1.7.1"
   peerDependencies:
     yup: ^1.2.0
@@ -1928,8 +1928,8 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@sprig/request-client-zod@workspace:packages/request-client-zod"
   dependencies:
-    "@sprig/request-client": "npm:0.2.23"
-    "@sprig/request-client-mock": "npm:0.2.23"
+    "@sprig/request-client": "npm:0.3.0"
+    "@sprig/request-client-mock": "npm:0.3.0"
     zod: "npm:4.6.7"
     zod-3: "npm:zod@3.21.4"
   peerDependencies:
@@ -1937,7 +1937,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@sprig/request-client@npm:0.2.23, @sprig/request-client@workspace:packages/request-client":
+"@sprig/request-client@npm:0.3.0, @sprig/request-client@workspace:packages/request-client":
   version: 0.0.0-use.local
   resolution: "@sprig/request-client@workspace:packages/request-client"
   dependencies:
@@ -1954,11 +1954,11 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@sprig/store@npm:0.2.23, @sprig/store@workspace:packages/store":
+"@sprig/store@npm:0.3.0, @sprig/store@workspace:packages/store":
   version: 0.0.0-use.local
   resolution: "@sprig/store@workspace:packages/store"
   dependencies:
-    "@sprig/event-emitter": "npm:0.2.23"
+    "@sprig/event-emitter": "npm:0.3.0"
   languageName: unknown
   linkType: soft
 

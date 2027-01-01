@@ -1,7 +1,7 @@
 {
     "name": "@sprig/request-client-class",
     "description": "Provides a simple base class for wrapping a request client and expose resources as functions.",
-    "version": "0.2.23",
+    "version": "0.3.0",
     "keywords": [
         "request-client",
         "http",
@@ -28,6 +28,6 @@
         "build": "run -T tsc"
     },
     "dependencies": {
-        "@sprig/request-client": "0.2.23"
+        "@sprig/request-client": "0.3.0"
     }
 }

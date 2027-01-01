@@ -1,7 +1,7 @@
 {
     "name": "@sprig/unique-id",
     "description": "Generates short unique ids from base62 encoded UUIDs.",
-    "version": "0.2.23",
+    "version": "0.3.0",
     "keywords": [
         "id",
         "unique-id",

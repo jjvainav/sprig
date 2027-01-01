@@ -1,7 +1,7 @@
 {
     "name": "@sprig/serialization",
     "description": "Provides support for class based JSON serialization/deserialization.",
-    "version": "0.2.23",
+    "version": "0.3.0",
     "keywords": [
         "serialization",
         "deserialization",

@@ -1,7 +1,7 @@
 {
     "name": "@sprig/request-client-retry",
     "description": "A retry interceptor for the request client.",
-    "version": "0.2.23",
+    "version": "0.3.0",
     "keywords": [
         "request-client",
         "http",
@@ -30,9 +30,9 @@
         "test": "run -T jest"
     },
     "dependencies": {
-        "@sprig/request-client": "0.2.23"
+        "@sprig/request-client": "0.3.0"
     },
     "devDependencies": {
-        "@sprig/request-client-mock": "0.2.23"
+        "@sprig/request-client-mock": "0.3.0"
     }
 }

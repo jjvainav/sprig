@@ -1,7 +1,7 @@
 {
     "name": "@sprig/request-client-zod",
     "description": "Provides a request client response handler for validating response data using zod.",
-    "version": "0.2.23",
+    "version": "0.3.0",
     "keywords": [
         "request-client",
         "http",
@@ -32,13 +32,13 @@
         "test:zod-3": "run -T jest --config jest.config.zod-3.js"
     },
     "dependencies": {
-        "@sprig/request-client": "0.2.23"
+        "@sprig/request-client": "0.3.0"
     },
     "peerDependencies": {
         "zod": "^3.21.4 || ^4.0.0"
     },
     "devDependencies": {
-        "@sprig/request-client-mock": "0.2.23",
+        "@sprig/request-client-mock": "0.3.0",
         "zod": "4.6.7",
         "zod-3": "npm:zod@3.21.4"
     }

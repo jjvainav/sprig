@@ -1,7 +1,7 @@
 {
     "name": "@sprig/request-client-yup",
     "description": "Provides a request client response handler for validating response data using yup.",
-    "version": "0.2.23",
+    "version": "0.3.0",
     "keywords": [
         "request-client",
         "http",
@@ -31,13 +31,13 @@
         "test": "run -T jest"
     },
     "dependencies": {
-        "@sprig/request-client": "0.2.23"
+        "@sprig/request-client": "0.3.0"
     },
     "peerDependencies": {
         "yup": "^1.2.0"
     },
     "devDependencies": {
-        "@sprig/request-client-mock": "0.2.23",
+        "@sprig/request-client-mock": "0.3.0",
         "yup": "1.7.1"
     }
 }

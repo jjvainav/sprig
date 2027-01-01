@@ -1,7 +1,7 @@
 {
     "name": "@sprig/edit-queue",
     "description": "Queues edit operations and dispatches them through one or more channels.",
-    "version": "0.2.23",
+    "version": "0.3.0",
     "keywords": [
         "edit",
         "queue",
@@ -27,7 +27,7 @@
         "test": "run -T jest"
     },
     "dependencies": {
-        "@sprig/async-queue": "0.2.23",
-        "@sprig/edit-operation": "0.2.23"
+        "@sprig/async-queue": "0.3.0",
+        "@sprig/edit-operation": "0.3.0"
     }
 }

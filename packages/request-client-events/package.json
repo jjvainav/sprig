@@ -1,7 +1,7 @@
 {
     "name": "@sprig/request-client-events",
     "description": "A wrapper for the request client that exposes EventSource events using EventEmitters.",
-    "version": "0.2.23",
+    "version": "0.3.0",
     "keywords": [
         "request-client",
         "http",
@@ -31,10 +31,10 @@
         "test": "run -T jest"
     },
     "dependencies": {
-        "@sprig/event-emitter": "0.2.23",
-        "@sprig/request-client": "0.2.23"
+        "@sprig/event-emitter": "0.3.0",
+        "@sprig/request-client": "0.3.0"
     },
     "devDependencies": {
-        "@sprig/request-client-mock": "0.2.23"
+        "@sprig/request-client-mock": "0.3.0"
     }
 }

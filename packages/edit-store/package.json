@@ -1,7 +1,7 @@
 {
     "name": "@sprig/edit-store",
     "description": "A store extension for changing state with edit operations that can be reversed.",
-    "version": "0.2.23",
+    "version": "0.3.0",
     "keywords": [
         "edit",
         "store",
@@ -29,8 +29,8 @@
         "test": "run -T jest"
     },
     "dependencies": {
-        "@sprig/edit-operation": "0.2.23",
-        "@sprig/immutable-collection": "0.2.23",
-        "@sprig/store": "0.2.23"
+        "@sprig/edit-operation": "0.3.0",
+        "@sprig/immutable-collection": "0.3.0",
+        "@sprig/store": "0.3.0"
     }
 }

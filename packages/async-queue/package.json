@@ -1,7 +1,7 @@
 {
     "name": "@sprig/async-queue",
     "description": "Runs async tasks in order or concurrently, with support for pausing, resuming and aborting.",
-    "version": "0.2.23",
+    "version": "0.3.0",
     "keywords": [
         "async",
         "queue",
@@ -28,6 +28,6 @@
         "test": "run -T jest --silent"
     },
     "dependencies": {
-        "@sprig/event-emitter": "0.2.23"
+        "@sprig/event-emitter": "0.3.0"
     }
 }

@@ -1,7 +1,7 @@
 {
     "name": "@sprig/model-zod",
     "description": "Provides support for validating a model using zod.",
-    "version": "0.2.23",
+    "version": "0.3.0",
     "keywords": [
         "model",
         "zod",
@@ -28,7 +28,7 @@
         "test:zod-3": "run -T jest --config jest.config.zod-3.js"
     },
     "dependencies": {
-        "@sprig/model": "0.2.23"
+        "@sprig/model": "0.3.0"
     },
     "peerDependencies": {
         "zod": "^3.21.4 || ^4.0.0"

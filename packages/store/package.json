@@ -1,7 +1,7 @@
 {
     "name": "@sprig/store",
     "description": "Provides basic centralized state management for an application.",
-    "version": "0.2.23",
+    "version": "0.3.0",
     "keywords": [
         "store",
         "state",
@@ -26,6 +26,6 @@
         "test": "run -T jest"
     },
     "dependencies": {
-        "@sprig/event-emitter": "0.2.23"
+        "@sprig/event-emitter": "0.3.0"
     }
 }
