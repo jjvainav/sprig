@@ -31,12 +31,16 @@ const retryStatusCodes = (codes: number[]) => (response: IResponse) => {
 };
 
 function create(options: NotOptional<IRetryOptions>): IResponseInterceptor {
-    let attempts = options.attempts;
+    const remaining = new WeakMap<object, number>();
     return async context => {
+        // Older clients reuse the original request options across attempts.
+        const invocation = context.invocation ?? context.request.options;
+        const attempts = remaining.get(invocation) ?? options.attempts;
         if (!attempts || !shouldRetry(context, options)) {
             return context.next();
         }
 
+        remaining.set(invocation, attempts - 1);
         if (options.on) {
             await options.on({ 
                 response: context.response,
@@ -44,7 +48,6 @@ function create(options: NotOptional<IRetryOptions>): IResponseInterceptor {
             });
         }
 
-        attempts--;
         setTimeout(() => {
             // when attempting a retry call end to prevent interceptors farther down the chain from being invoked
             context.request.invoke()
