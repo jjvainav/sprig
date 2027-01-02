@@ -25,6 +25,29 @@ describe("request retry", () => {
         mockClear();
     });
 
+    test("each request gets its own retries when sharing an interceptor", async () => {
+        const { requests } = mockResponse({ status: 408 });
+        const shared = retry({ attempts: 2 });
+        const url = "http://localhost";
+
+        await expect(client.request({ url }).withResponseInterceptor(shared).invoke()).rejects.toBeInstanceOf(RequestError);
+        expect(requests).toHaveLength(3);
+        await expect(client.request({ url }).withResponseInterceptor(shared).invoke()).rejects.toBeInstanceOf(RequestError);
+        expect(requests).toHaveLength(6);
+    });
+
+    test("concurrent invocations of the same request get separate retries", async () => {
+        const { requests } = mockResponse({ status: 408 });
+        const shared = retry({ attempts: 2 });
+        const request = client.request({ url: "http://localhost" });
+
+        await Promise.all([
+            expect(request.invoke().thenUse(shared)).rejects.toBeInstanceOf(RequestError),
+            expect(request.invoke().thenUse(shared)).rejects.toBeInstanceOf(RequestError)
+        ]);
+        expect(requests).toHaveLength(6);
+    });
+
     test("with interceptor", async () => {
         mockResponse({ status: 500 });
 

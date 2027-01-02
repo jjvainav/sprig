@@ -149,6 +149,8 @@ export interface IResponseContent {
 }
 
 export interface IResponseInterceptorContext {
+    /** Identifies one invocation, including retries made through context.request.invoke(). */
+    readonly invocation?: object;
     readonly request: IRequest;
     readonly next: ResponseInterceptorFunction;
     readonly end: ResponseInterceptorFunction;
@@ -440,7 +442,8 @@ class RequestInstance implements IRequest {
         readonly options: IRequestOptions,
         private readonly invoker: IRequestInvoker,
         private readonly requestInterceptors: IRequestInterceptor[] = [],
-        private readonly responseInterceptors: IResponseInterceptor[] = []) {
+        private readonly responseInterceptors: IResponseInterceptor[] = [],
+        private readonly invocation?: object) {
     }
 
     get id(): string {
@@ -476,7 +479,8 @@ class RequestInstance implements IRequest {
         return new RequestInstance(this.options, this.invoker, this.requestInterceptors, [...this.responseInterceptors, interceptor]);
     }
 
-    private static invokeRequest(request: IRequest, invoker: IRequestInvoker, requestInterceptors: IRequestInterceptor[], responseInterceptors: IResponseInterceptor[]): IRequestPromise {
+    private static invokeRequest(request: RequestInstance, invoker: IRequestInvoker, requestInterceptors: IRequestInterceptor[], responseInterceptors: IResponseInterceptor[]): IRequestPromise {
+        const invocation = request.invocation ?? {};
         const promise = requestInterceptors.length > 0
             ? RequestInstance.invokeRequestInterceptors(request, invoker, requestInterceptors)
             : invoker(request);
@@ -489,7 +493,7 @@ class RequestInstance implements IRequest {
                 }
 
                 return RequestInstance.invokeResponseInterceptors({
-                    request: new RequestInstance(request.options, invoker, requestInterceptors, responseInterceptors),
+                    request: new RequestInstance(request.options, invoker, requestInterceptors, responseInterceptors, invocation),
                     interceptors: responseInterceptors,
                     response: result.response
                 });
@@ -497,7 +501,7 @@ class RequestInstance implements IRequest {
             .catch(error => {
                 if (RequestError.isRequestError(error)) {
                     return RequestInstance.invokeResponseInterceptors({
-                        request: new RequestInstance(request.options, invoker, requestInterceptors, responseInterceptors),
+                        request: new RequestInstance(request.options, invoker, requestInterceptors, responseInterceptors, invocation),
                         interceptors: responseInterceptors,
                         error
                     });
@@ -514,7 +518,7 @@ class RequestInstance implements IRequest {
         });     
     }
 
-    private static invokeResponseInterceptors(args: { request: IRequest; interceptors: IResponseInterceptor[]; response?: IResponse; error?: RequestError }): Promise<IResponse> {
+    private static invokeResponseInterceptors(args: { request: RequestInstance; interceptors: IResponseInterceptor[]; response?: IResponse; error?: RequestError }): Promise<IResponse> {
         return new Promise<IResponse>((resolve, reject) => {
             let i = 0;
             let current: IResponseInterceptorContext;
@@ -556,6 +560,7 @@ class RequestInstance implements IRequest {
             };
     
             next({
+                invocation: args.request.invocation,
                 request: args.request,
                 next,
                 end,
